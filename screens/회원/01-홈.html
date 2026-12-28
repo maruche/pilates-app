@@ -1,497 +1,182 @@
-<!DOCTYPE html>
-<html lang="ko"><head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>가칭은 필레오</title>
-
-
-<style data-uip-mobile-base="">/* MOBILE_BASE_CSS_START */
-:where(*, *::before, *::after){box-sizing:border-box}
-:where(img, video){max-width:100%}
-:where(input:not([type=checkbox],[type=radio],[type=range],[type=hidden],[type=submit],[type=button],[type=reset],[type=image],[type=color]), select, textarea){display:block;width:100%;min-width:0;max-width:100%}
-:where(:is([class~="row"], [class*="-row"], [class*="row-"], [class*="inline"], [class*="search"], [class*="input-group"], [class*="input-wrap"], [class*="field-wrap"]) > :is(input:not([type=checkbox],[type=radio],[type=range],[type=hidden],[type=submit],[type=button],[type=reset],[type=image],[type=color]), select)){flex:1 1 0%;min-width:0}
-:where(:has(> input + button, > button + input, > input + select, > select + input) > :is(input:not([type=checkbox],[type=radio],[type=range],[type=hidden],[type=submit],[type=button],[type=reset],[type=image],[type=color]), select)){flex:1 1 0%;min-width:0}
-:where(:is(form, section, main, [class~="form"], [class*="form-"], [class*="-form"]):not([class*="search"], [role="search"], :has(> input:first-child + button:last-child, > button:first-child + input:last-child, > select:first-child + button:last-child)) > button:not([class*="icon"], [class*="close"], [class*="back"], [class*="chip"], [class*="tab"])){width:100%}
-:where(button:is([class*="select-row"], [class*="select-btn"], [class*="select-box"], [class*="selectbox"], [class*="select-field"], [class*="picker"], [class*="dropdown-toggle"], [class~="row"], [class*="-row"])){width:100%}
-/* MOBILE_BASE_CSS_END */</style><style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html, body {
-    height: auto;
-    overflow-x: hidden;
-    overflow-y: auto;
-  }
-body {
-    width: 100%;
-    max-width: 360px;
-    margin: 0;
-    padding: 0;
-    background: #fff;
-    color: #333;
-    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
-    font-size: 14px;
-    line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
-  }
-/* ===== 본문 ===== */
-  main {
-    padding: 0 16px 88px;
-  }
-.greet {
-    padding-top: 24px;
-  }
-.greet__name {
-    font-size: 20px;
-    font-weight: 700;
-    color: #111;
-    letter-spacing: -0.02em;
-  }
-.greet__date {
-    margin-top: 4px;
-    font-size: 13px;
-    color: #777;
-  }
-/* 잔여 횟수 요약 카드 */
-  .pass-card {
-    margin-top: 20px;
-    padding: 18px 16px;
-    border-radius: 14px;
-    background: #111;
-    color: #fff;
-  }
-.pass-card__label {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    color: #ccc;
-  }
-.pass-card__label svg.lucide {
-    width: 14px;
-    height: 14px;
-    stroke-width: 2;
-  }
-.pass-card__value {
-    display: flex;
-    align-items: baseline;
-    gap: 4px;
-    margin-top: 8px;
-  }
-.pass-card__num {
-    font-size: 34px;
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.03em;
-  }
-.pass-card__unit {
-    font-size: 14px;
-    color: #ccc;
-  }
-.pass-card__meta {
-    margin-top: 10px;
-    font-size: 12px;
-    color: #aaa;
-  }
-/* 섹션 공통 */
-  .section {
-    margin-top: 24px;
-  }
-.section__head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 12px;
-  }
-.section__title {
-    font-size: 15px;
-    font-weight: 700;
-    color: #111;
-  }
-.section__more {
-    display: flex;
-    align-items: center;
-    gap: 2px;
-    font-size: 12px;
-    color: #777;
-    text-decoration: none;
-  }
-.section__more svg.lucide {
-    width: 14px;
-    height: 14px;
-    stroke-width: 2;
-  }
-/* 오늘의 수업 목록 */
-  .class-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-.class-row {
-    display: grid;
-    grid-template-columns: 52px minmax(0, 1fr) 20px;
-    align-items: center;
-    gap: 12px;
-    padding: 12px;
-    border-radius: 12px;
-    background: #f5f5f5;
-    text-decoration: none;
-    color: inherit;
-  }
-.class-row__time {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    height: 44px;
-    border-radius: 10px;
-    background: #fff;
-    border: 1px solid #eee;
-    font-size: 13px;
-    font-weight: 700;
-    color: #111;
-    line-height: 1.2;
-  }
-.class-row__body { min-width: 0; }
-.class-row__name {
-    font-size: 14px;
-    font-weight: 700;
-    color: #111;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-.class-row__sub {
-    margin-top: 3px;
-    font-size: 12px;
-    color: #777;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-.class-row__seat {
-    display: inline-block;
-    margin-left: 6px;
-    padding: 1px 6px;
-    border-radius: 6px;
-    background: #eee;
-    color: #555;
-    font-size: 11px;
-    font-weight: 600;
-  }
-.class-row__chevron {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #aaa;
-  }
-.class-row__chevron svg.lucide {
-    width: 18px;
-    height: 18px;
-    stroke-width: 2;
-  }
-/* 바로가기 버튼 */
-  .quick {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    margin-top: 24px;
-  }
-.quick__btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    height: 48px;
-    border-radius: 12px;
-    font-size: 14px;
-    font-weight: 700;
-    text-decoration: none;
-    min-width: 0;
-  }
-.quick__btn svg.lucide {
-    width: 16px;
-    height: 16px;
-    stroke-width: 2;
-  }
-.quick__btn--primary {
-    background: #111;
-    color: #fff;
-  }
-.quick__btn--ghost {
-    background: #fff;
-    color: #333;
-    border: 1px solid #ccc;
-  }
-/* 공지 배너 */
-  .notice {
-    display: grid;
-    grid-template-columns: 20px minmax(0, 1fr) 24px;
-    align-items: center;
-    gap: 10px;
-    margin-top: 20px;
-    padding: 12px 12px 12px 14px;
-    border-radius: 12px;
-    background: #f5f5f5;
-  }
-.notice__icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #555;
-  }
-.notice__icon svg.lucide {
-    width: 18px;
-    height: 18px;
-    stroke-width: 2;
-  }
-.notice__text {
-    font-size: 12.5px;
-    color: #333;
-    line-height: 1.45;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-  }
-.notice__close {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 24px;
-    height: 24px;
-    border: none;
-    background: none;
-    color: #999;
-    cursor: pointer;
-  }
-.notice__close svg.lucide {
-    width: 16px;
-    height: 16px;
-    stroke-width: 2;
-  }
-</style><style data-uip-repair="true">svg.lucide, svg[data-lucide] { display: inline-block; vertical-align: middle; }
-</style><style data-ui-page-fit>[data-ui-page-main]{width:100%;min-width:0;box-sizing:border-box}[data-ui-page-main]>*{max-width:100%;box-sizing:border-box}</style><style data-ui-shell-style>
-/* MOBILE_BASE_CSS_START */
-:where(*, *::before, *::after){box-sizing:border-box}
-/* MOBILE_BASE_CSS_END */
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html, body {
-    height: auto;
-    overflow-x: hidden;
-    overflow-y: auto;
-  }
-body {
-    width: 100%;
-    max-width: 360px;
-    margin: 0;
-    padding: 0;
-    background: #fff;
-    color: #333;
-    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
-    font-size: 14px;
-    line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
-  }
-/* ===== 공통 셸 (ks-) ===== */
-  .ks-appbar {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    display: flex;
-    align-items: center;
-    height: 56px;
-    padding: 0 16px;
-    background: #fff;
-    border-bottom: 1px solid #eee;
-  }
-.ks-appbar__brand {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 18px;
-    font-weight: 700;
-    color: #111;
-    letter-spacing: -0.02em;
-  }
-.ks-appbar__mark {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 26px;
-    height: 26px;
-    border-radius: 8px;
-    background: #111;
-    color: #fff;
-    font-size: 12px;
-    font-weight: 700;
-  }
-.ks-appbar-sub {
-    display: grid;
-    grid-template-columns: 44px 1fr 44px;
-    align-items: center;
-    height: 56px;
-    padding: 0 16px;
-    background: #fff;
-    border-bottom: 1px solid #eee;
-  }
-.ks-appbar-sub[hidden] { display: none; }
-.ks-appbar-sub__title {
-    font-size: 18px;
-    font-weight: 700;
-    color: #111;
-    text-align: center;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-.ks-tabbar {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 30;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    height: 56px;
-    max-width: 360px;
-    margin: 0 auto;
-    background: #fff;
-    border-top: 1px solid #eee;
-  }
-.ks-tabbar__item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-    text-decoration: none;
-    color: #999;
-    font-size: 11px;
-    font-weight: 500;
-  }
-.ks-tabbar__item svg.lucide {
-    width: 20px;
-    height: 20px;
-    stroke-width: 1.8;
-  }
-.ks-tabbar__item[aria-current="page"] {
-    color: #111;
-    font-weight: 700;
-  }
-</style>
-<script src="https://unpkg.com/lucide@1.7.0/dist/umd/lucide.min.js"></script>
-<script>window.addEventListener('DOMContentLoaded',function(){if(window.lucide)lucide.createIcons();});</script>
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F7F5EF">
+  <title>홈 | 필레오</title>
+  <link rel="stylesheet" href="../../design/tokens.css">
+  <style>
+    :root {
+      --home-card: var(--pilleo-color-surface);
+      --home-border: var(--pilleo-color-border);
+      --home-muted: var(--pilleo-color-text-muted);
+      --home-accent: var(--pilleo-color-primary);
+      --home-soft: var(--pilleo-color-surface-soft);
+      --home-radius: 24px;
+    }
+    body { min-width: 320px; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .site-header { height: 76px; border-bottom: 1px solid var(--home-border); }
+    .header-inner { width: min(100% - 48px, 1180px); height: 100%; margin-inline: auto; display:flex; align-items:center; justify-content:space-between; }
+    .brand { display:flex; align-items:center; gap:10px; font-size:21px; font-weight:800; letter-spacing:-.04em; }
+    .brand-mark { width:36px; height:36px; display:grid; place-items:center; color:#fff; background:var(--home-accent); border-radius:13px; font-size:16px; }
+    .header-actions { display:flex; align-items:center; gap:22px; color:var(--home-muted); font-size:13px; }
+    .avatar { width:36px; height:36px; display:grid; place-items:center; border-radius:50%; color:var(--home-accent); background:var(--home-soft); font-weight:700; }
+    main { width:min(100% - 48px, 1180px); margin-inline:auto; padding:38px 0 112px; }
+    .eyebrow { color:var(--home-accent); font-size:11px; font-weight:700; letter-spacing:.16em; }
+    .greeting { margin:7px 0 4px; font-size:clamp(26px,3vw,36px); line-height:1.25; letter-spacing:-.055em; font-weight:750; }
+    .today { color:var(--home-muted); font-size:13px; }
+    .hero-grid { display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:center; margin:28px 0 34px; }
+    .pass-card { position:relative; overflow:hidden; padding:28px; border-radius:28px; color:#fff; background:#65745B; box-shadow:var(--pilleo-shadow-card); }
+    .pass-label { display:flex; align-items:center; gap:8px; font-size:13px; opacity:.86; }
+    .pass-label svg { width:18px; height:18px; }
+    .pass-number { margin-top:13px; font-size:76px; line-height:1.05; font-weight:750; letter-spacing:-.07em; }
+    .pass-number small { margin-left:8px; font-size:16px; font-weight:500; letter-spacing:0; }
+    .pass-meta { margin-top:9px; font-size:12px; opacity:.8; }
+    .pass-progress { height:5px; margin-top:24px; overflow:hidden; border-radius:99px; background:rgba(255,255,255,.22); }
+    .pass-progress span { display:block; width:70%; height:100%; background:#D9E3CE; border-radius:inherit; }
+    .hero-photo { display:block; width:100%; height:330px; object-fit:cover; object-position:center; border-radius:28px; box-shadow:var(--pilleo-shadow-float); background:var(--home-soft); }
+    .section-heading { display:flex; align-items:center; justify-content:space-between; margin:0 0 14px; }
+    .section-heading h2 { margin:0; font-size:20px; letter-spacing:-.04em; }
+    .more-link { display:flex; align-items:center; gap:5px; color:var(--home-muted); font-size:12px; }
+    .more-link svg { width:16px; height:16px; }
+    .class-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    .class-card { display:flex; align-items:center; gap:13px; min-width:0; padding:18px; border:1px solid var(--home-border); border-radius:22px; background:var(--home-card); box-shadow:0 4px 16px rgba(56,65,47,.035); transition:transform 150ms var(--pilleo-motion-ease), box-shadow 150ms var(--pilleo-motion-ease); }
+    .class-card:hover { transform:translateY(-2px); box-shadow:var(--pilleo-shadow-card); }
+    .class-time { flex:none; color:var(--home-accent); font-size:15px; font-weight:750; font-variant-numeric:tabular-nums; }
+    .class-info { min-width:0; }
+    .class-name { overflow:hidden; color:var(--pilleo-color-text); font-size:14px; font-weight:700; text-overflow:ellipsis; white-space:nowrap; }
+    .class-teacher { margin-top:4px; color:var(--home-muted); font-size:11px; }
+    .seat-badge { display:inline-block; margin-top:7px; padding:3px 8px; border-radius:99px; color:var(--home-accent); background:var(--home-soft); font-size:10px; font-weight:700; }
+    .quick-actions { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:22px; }
+    .quick-link { display:flex; min-height:52px; align-items:center; justify-content:center; gap:9px; border:1px solid transparent; border-radius:999px; font-size:14px; font-weight:700; transition:transform 150ms var(--pilleo-motion-ease),background 150ms var(--pilleo-motion-ease); }
+    .quick-link:hover { transform:translateY(-2px); }
+    .quick-link svg { width:18px; height:18px; }
+    .quick-link.primary { color:#fff; background:var(--home-accent); }
+    .quick-link.secondary { color:var(--pilleo-color-text); background:var(--home-card); border-color:var(--home-border); }
+    .notice { display:flex; align-items:center; gap:11px; margin-top:18px; padding:15px 17px; border-radius:20px; color:#625E50; background:var(--pilleo-color-notice); font-size:12px; }
+    .notice > svg { flex:none; width:18px; height:18px; }
+    .notice p { margin:0; }
+    .notice-close { display:grid; place-items:center; width:36px; height:36px; flex:none; margin-left:auto; border:0; border-radius:50%; color:inherit; background:transparent; cursor:pointer; }
+    .notice-close svg { width:16px; height:16px; }
+    .bottom-nav { position:fixed; z-index:20; right:0; bottom:0; left:0; height:76px; border-top:1px solid var(--home-border); background:rgba(255,254,250,.96); backdrop-filter:blur(12px); }
+    .bottom-inner { display:grid; grid-template-columns:repeat(4,1fr); width:min(100%,620px); height:100%; margin-inline:auto; }
+    .nav-item { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; min-height:44px; color:var(--home-muted); font-size:11px; }
+    .nav-item svg { width:20px; height:20px; }
+    .nav-item[aria-current="page"] { color:var(--home-accent); font-weight:750; }
+    a:focus-visible,button:focus-visible { outline:3px solid #A7B69A; outline-offset:3px; }
+    @media(max-width:760px) {
+      .header-inner { width:calc(100% - 40px); }
+      .site-header { height:64px; }
+      .header-actions .header-link { display:none; }
+      main { width:calc(100% - 40px); padding:26px 0 calc(112px + env(safe-area-inset-bottom)); }
+      .greeting { font-size:26px; }
+      .hero-grid { grid-template-columns:1fr; gap:14px; margin:20px 0 28px; }
+      .hero-photo { order:-1; height:190px; }
+      .pass-card { padding:21px 22px; border-radius:24px; }
+      .pass-number { margin-top:8px; font-size:60px; }
+      .pass-progress { margin-top:16px; }
+      .class-list { grid-template-columns:1fr; gap:9px; }
+      .class-card { padding:14px 16px; border-radius:18px; }
+      .class-name { white-space:normal; }
+      .section-heading { margin-bottom:12px; }
+      .quick-actions { gap:9px; margin-top:20px; }
+      .quick-link { min-height:50px; gap:6px; font-size:12px; }
+      .notice { align-items:flex-start; padding:13px; }
+      .notice p { line-height:1.55; }
+      .bottom-nav { height:calc(68px + env(safe-area-inset-bottom)); padding-bottom:env(safe-area-inset-bottom); }
+      .bottom-inner { width:100%; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; }
+      .class-card:hover,.quick-link:hover { transform:none; }
+    }
+  </style>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.lucide) window.lucide.createIcons();
+      const closeButton = document.querySelector('.notice-close');
+      if (closeButton) closeButton.addEventListener('click', function () {
+        const notice = document.querySelector('.notice');
+        if (notice) notice.remove();
+      });
+    });
+  </script>
 </head>
-<body data-ui-shell-variant="main" data-ui-shell-root="" data-ui-shell-surface="mobile">
-
-  <header class="ks-appbar" data-ui-shell="appbar-main">
-    <div class="ks-appbar__brand">
-      <span class="ks-appbar__mark">필</span>
-      <span>가칭은 필레오</span>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./01-홈.html" aria-label="필레오 홈">
+        <span class="brand-mark">필</span><span>필레오</span>
+      </a>
+      <div class="header-actions">
+        <a class="header-link" href="../센터/센터-안내.html">센터 안내</a>
+        <a class="header-link" href="../이용안내.html">이용 안내</a>
+        <span class="avatar" aria-label="김서연 회원">서</span>
+      </div>
     </div>
   </header>
 
-  
-
-  <main data-ui-shell-slot="content">
-
-    <div class="greet">
-      <div class="greet__name">김서연님, 안녕하세요</div>
-      <div class="greet__date">2026.10.02 금요일</div>
-    </div>
-
-    <section class="pass-card" aria-label="잔여 횟수 요약">
-      <div class="pass-card__label">
-        <i data-lucide="ticket"></i>
-        <span>보유 수강권 잔여 횟수</span>
-      </div>
-      <div class="pass-card__value">
-        <span class="pass-card__num">7</span>
-        <span class="pass-card__unit">회 남음</span>
-      </div>
-      <div class="pass-card__meta">10회권 · 총 10회 중 3회 사용</div>
+  <main>
+    <section aria-labelledby="greeting-title">
+      <div class="eyebrow">YOUR DAILY PILATES</div>
+      <h1 class="greeting" id="greeting-title">김서연님, 안녕하세요</h1>
+      <p class="today">2026.10.02 금요일 · 오늘도 편안한 움직임을 시작해요.</p>
     </section>
 
-    <section class="section" aria-label="오늘의 수업">
-      <div class="section__head">
-        <h2 class="section__title">오늘의 수업</h2>
-        <a class="section__more" href="02-%EC%88%98%EC%97%85%20%EC%8B%9C%EA%B0%84%ED%91%9C.html" data-ui-nav-key="8609" data-proto-link>
-          전체 시간표
-          <i data-lucide="chevron-right"></i>
-        </a>
+    <section class="hero-grid" aria-label="수강권과 필라테스 이미지">
+      <div class="pass-card">
+        <div class="pass-label"><i data-lucide="ticket" aria-hidden="true"></i><span>보유 수강권 잔여 횟수</span></div>
+        <div class="pass-number">7<small>회 남음</small></div>
+        <div class="pass-meta">10회권 · 총 10회 중 3회 사용</div>
+        <div class="pass-progress" role="img" aria-label="수강권 10회 중 7회 남음"><span></span></div>
       </div>
+      <img class="hero-photo" src="https://images.unsplash.com/photo-1754257319747-df51c384c0fa?auto=format&fit=crop&w=1400&q=78" alt="자연광이 들어오는 필라테스 리포머 수업">
+    </section>
 
+    <section aria-labelledby="classes-title">
+      <div class="section-heading">
+        <h2 id="classes-title">오늘의 수업</h2>
+        <a class="more-link" href="./02-수업 시간표.html">전체 시간표 <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+      </div>
       <div class="class-list">
-        <a class="class-row" href="02-%EC%88%98%EC%97%85%20%EC%8B%9C%EA%B0%84%ED%91%9C.html" data-proto-link>
-          <span class="class-row__time">09:00</span>
-          <span class="class-row__body">
-            <span class="class-row__name">모닝 릴렉스 필라테스</span>
-            <span class="class-row__sub">이수민 강사<span class="class-row__seat">잔여 3석</span></span>
-          </span>
-          <span class="class-row__chevron"><i data-lucide="chevron-right"></i></span>
+        <a class="class-card" href="./02-수업 시간표.html">
+          <span class="class-time">09:00</span>
+          <span class="class-info"><span class="class-name">모닝 릴렉스 필라테스</span><span class="class-teacher">이수민 강사</span><span class="seat-badge">잔여 3석</span></span>
         </a>
-
-        <a class="class-row" href="#">
-          <span class="class-row__time">14:30</span>
-          <span class="class-row__body">
-            <span class="class-row__name">코어 밸런스</span>
-            <span class="class-row__sub">박지훈 강사<span class="class-row__seat">잔여 1석</span></span>
-          </span>
-          <span class="class-row__chevron"><i data-lucide="chevron-right"></i></span>
+        <a class="class-card" href="./02-수업 시간표.html">
+          <span class="class-time">14:30</span>
+          <span class="class-info"><span class="class-name">코어 밸런스</span><span class="class-teacher">박지훈 강사</span><span class="seat-badge">잔여 1석</span></span>
         </a>
-
-        <a class="class-row" href="#">
-          <span class="class-row__time">19:00</span>
-          <span class="class-row__body">
-            <span class="class-row__name">저녁 스트레칭</span>
-            <span class="class-row__sub">정미경 강사<span class="class-row__seat">잔여 5석</span></span>
-          </span>
-          <span class="class-row__chevron"><i data-lucide="chevron-right"></i></span>
+        <a class="class-card" href="./02-수업 시간표.html">
+          <span class="class-time">19:00</span>
+          <span class="class-info"><span class="class-name">저녁 스트레칭</span><span class="class-teacher">정미경 강사</span><span class="seat-badge">잔여 5석</span></span>
         </a>
       </div>
     </section>
 
-    <div class="quick">
-      <a class="quick__btn quick__btn--primary" href="02-%EC%88%98%EC%97%85%20%EC%8B%9C%EA%B0%84%ED%91%9C.html" data-ui-nav-key="8609" data-proto-link>
-        <i data-lucide="calendar-days"></i>
-        수업 시간표 보기
-      </a>
-      <a class="quick__btn quick__btn--ghost" href="06-%EB%82%B4%20%EC%98%88%EC%95%BD.html" data-ui-nav-key="8610" data-proto-link>
-        <i data-lucide="bookmark-check"></i>
-        내 예약 보기
-      </a>
-    </div>
+    <nav class="quick-actions" aria-label="빠른 메뉴">
+      <a class="quick-link primary" href="./02-수업 시간표.html"><i data-lucide="calendar-days" aria-hidden="true"></i>수업 시간표 보기</a>
+      <a class="quick-link secondary" href="./06-내 예약.html"><i data-lucide="bookmark-check" aria-hidden="true"></i>내 예약 보기</a>
+    </nav>
 
-    <div class="notice" role="note">
-      <span class="notice__icon"><i data-lucide="megaphone"></i></span>
-      <span class="notice__text">10월 5일(월) 센터 정기 점검으로 오전 수업이 휴강됩니다.</span>
-      <button type="button" class="notice__close" aria-label="공지 닫기">
-        <i data-lucide="x"></i>
-      </button>
-    </div>
-
+    <aside class="notice" role="note" aria-label="센터 공지">
+      <i data-lucide="megaphone" aria-hidden="true"></i>
+      <p>10월 5일(월) 센터 정기 점검으로 오전 수업이 휴강됩니다.</p>
+      <button class="notice-close" type="button" aria-label="공지 닫기"><i data-lucide="x" aria-hidden="true"></i></button>
+    </aside>
   </main>
 
-  <nav class="ks-tabbar" data-ui-shell="tabbar">
-    <a aria-current="page" class="ks-tabbar__item" href="#" data-ui-nav-key="8606">
-      <i data-lucide="house"></i>
-      <span>홈</span>
-    </a>
-    <a class="ks-tabbar__item" href="02-%EC%88%98%EC%97%85%20%EC%8B%9C%EA%B0%84%ED%91%9C.html" data-ui-nav-key="8609" data-proto-link>
-      <i data-lucide="calendar-days"></i>
-      <span>시간표</span>
-    </a>
-    <a class="ks-tabbar__item" href="06-%EB%82%B4%20%EC%98%88%EC%95%BD.html" data-ui-nav-key="8610" data-proto-link>
-      <i data-lucide="bookmark-check"></i>
-      <span>내 예약</span>
-    </a>
-    <a class="ks-tabbar__item" href="07-%EC%9E%94%EC%97%AC%20%ED%9A%9F%EC%88%98.html" data-ui-nav-key="8611" data-proto-link>
-      <i data-lucide="ticket"></i>
-      <span>잔여 횟수</span>
-    </a>
+  <nav class="bottom-nav" aria-label="회원 메뉴">
+    <div class="bottom-inner">
+      <a class="nav-item" href="./01-홈.html" aria-current="page"><i data-lucide="house" aria-hidden="true"></i><span>홈</span></a>
+      <a class="nav-item" href="./02-수업 시간표.html"><i data-lucide="calendar-days" aria-hidden="true"></i><span>시간표</span></a>
+      <a class="nav-item" href="./06-내 예약.html"><i data-lucide="bookmark-check" aria-hidden="true"></i><span>내 예약</span></a>
+      <a class="nav-item" href="./07-잔여 횟수.html"><i data-lucide="ticket" aria-hidden="true"></i><span>잔여 횟수</span></a>
+    </div>
   </nav>
-
-  
-
-</body></html>
+</body>
+</html>
