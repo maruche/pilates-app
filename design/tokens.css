@@ -1,0 +1,42 @@
+:root {
+  color-scheme: light;
+  --pilleo-color-bg: #F7F5EF;
+  --pilleo-color-surface: #FFFEFA;
+  --pilleo-color-surface-soft: #EEF0E8;
+  --pilleo-color-text: #292D28;
+  --pilleo-color-text-muted: #74796F;
+  --pilleo-color-primary: #78866B;
+  --pilleo-color-primary-hover: #65745A;
+  --pilleo-color-primary-strong: #536348;
+  --pilleo-color-border: #E3E4DA;
+  --pilleo-color-notice: #F1EBDD;
+  --pilleo-color-danger: #A64F45;
+  --pilleo-color-success: #526D58;
+  --pilleo-font-sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --pilleo-font-display: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --pilleo-text-xs: 0.75rem; --pilleo-text-sm: 0.875rem; --pilleo-text-md: 1rem;
+  --pilleo-text-lg: 1.25rem; --pilleo-text-xl: clamp(1.75rem, 4vw, 3rem);
+  --pilleo-space-1: 0.25rem; --pilleo-space-2: 0.5rem; --pilleo-space-3: 0.75rem;
+  --pilleo-space-4: 1rem; --pilleo-space-5: 1.25rem; --pilleo-space-6: 1.5rem;
+  --pilleo-space-8: 2rem; --pilleo-space-10: 2.5rem; --pilleo-space-12: 3rem;
+  --pilleo-content-width: 1280px; --pilleo-page-gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --pilleo-radius-sm: 0.625rem; --pilleo-radius-md: 1rem; --pilleo-radius-lg: 1.5rem;
+  --pilleo-radius-xl: 2rem; --pilleo-radius-pill: 999px;
+  --pilleo-shadow-card: 0 10px 30px rgba(48, 55, 42, 0.07);
+  --pilleo-shadow-float: 0 18px 48px rgba(48, 55, 42, 0.12);
+  --pilleo-border-width: 1px;
+  --pilleo-motion-fast: 150ms; --pilleo-motion-normal: 300ms; --pilleo-motion-slow: 600ms;
+  --pilleo-motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--pilleo-color-text); background: var(--pilleo-color-bg); font-family: var(--pilleo-font-sans); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+.pilleo-container { width: min(100% - 2 * var(--pilleo-page-gutter), var(--pilleo-content-width)); margin-inline: auto; }
+.pilleo-card { background: var(--pilleo-color-surface); border: var(--pilleo-border-width) solid var(--pilleo-color-border); border-radius: var(--pilleo-radius-lg); box-shadow: var(--pilleo-shadow-card); }
+.pilleo-button { min-height: 44px; padding: 0.75rem 1.25rem; border: 1px solid transparent; border-radius: var(--pilleo-radius-pill); color: #fff; background: var(--pilleo-color-primary); font: inherit; font-weight: 650; cursor: pointer; transition: background var(--pilleo-motion-fast) var(--pilleo-motion-ease), transform var(--pilleo-motion-fast) var(--pilleo-motion-ease); }
+.pilleo-button:hover { background: var(--pilleo-color-primary-hover); }
+.pilleo-button:active { transform: translateY(1px); }
+:where(a, button, input, select, textarea):focus-visible { outline: 3px solid #A7B69A; outline-offset: 3px; }
+.pilleo-reveal { opacity: 0; transform: translateY(14px); transition: opacity var(--pilleo-motion-slow) var(--pilleo-motion-ease), transform var(--pilleo-motion-slow) var(--pilleo-motion-ease); }
+.pilleo-reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } .pilleo-reveal { opacity: 1; transform: none; } }
