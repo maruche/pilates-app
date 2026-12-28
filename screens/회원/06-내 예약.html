@@ -453,6 +453,17 @@ html[data-preview="mobile"] .ks-tabbar { max-width:360px; }
  .res-card { padding:20px; border-radius:16px; }
  .ks-tabbar { width:min(100%,620px); max-width:620px; }
 }
+
+@media (min-width:761px) {
+ html[data-preview="mobile"] body { width:360px !important; max-width:360px !important; margin:0 auto !important; }
+ html[data-preview="mobile"] .ks-appbar { width:360px; padding-inline:16px !important; }
+ html[data-preview="mobile"] main { width:100% !important; margin:0 !important; padding:0 16px 88px !important; }
+ html[data-preview="mobile"] [data-ui-page-main] { display:block !important; }
+ html[data-preview="mobile"] [data-ui-page-main] > * { grid-column:auto !important; width:100% !important; }
+ html[data-preview="mobile"] .list { display:block !important; }
+ html[data-preview="mobile"] .res-card { padding:14px !important; margin-bottom:10px; }
+ html[data-preview="mobile"] .ks-tabbar { width:360px !important; max-width:360px !important; left:50% !important; right:auto !important; transform:translateX(-50%) !important; }
+}
 </style>
 </head>
 <body data-ui-shell-variant="main" data-ui-shell-root="" data-ui-shell-surface="mobile">
