@@ -160,6 +160,21 @@ html[data-preview="mobile"] .notice { align-items:flex-start; padding:13px; }
 html[data-preview="mobile"] .notice p { line-height:1.55; }
 html[data-preview="mobile"] .bottom-nav { height:68px; }
 html[data-preview="mobile"] .bottom-inner { width:100%; }
+
+@media (min-width:761px) {
+ html[data-preview="mobile"] body { width:390px !important; max-width:390px !important; margin:0 auto !important; }
+ html[data-preview="mobile"] .site-header { width:390px; }
+ html[data-preview="mobile"] .header-inner, html[data-preview="mobile"] main { width:calc(100% - 40px) !important; }
+ html[data-preview="mobile"] .header-actions .header-link { display:none !important; }
+ html[data-preview="mobile"] main { padding:26px 0 calc(112px + env(safe-area-inset-bottom)) !important; }
+ html[data-preview="mobile"] .hero-grid { display:grid !important; grid-template-columns:1fr !important; gap:14px !important; }
+ html[data-preview="mobile"] .hero-photo { order:-1; height:190px !important; }
+ html[data-preview="mobile"] .class-list { grid-template-columns:1fr !important; }
+ html[data-preview="mobile"] .class-card { padding:14px 16px !important; }
+ html[data-preview="mobile"] .quick-actions { gap:9px !important; }
+ html[data-preview="mobile"] .bottom-nav { width:390px !important; left:50% !important; right:auto !important; transform:translateX(-50%) !important; }
+ html[data-preview="mobile"] .bottom-inner { width:100% !important; }
+}
 </style>
 </head>
 <body>
