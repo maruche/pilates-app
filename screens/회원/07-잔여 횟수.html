@@ -450,6 +450,19 @@ html[data-preview="mobile"] .ks-tabbar { max-width:360px; }
   .pass-card { border-radius:16px; padding:22px; }
   .ks-tabbar { width:min(100%,620px); max-width:620px; }
 }
+
+@media (min-width:761px) {
+ html[data-preview="mobile"] body { width:360px !important; max-width:360px !important; margin:0 auto !important; }
+ html[data-preview="mobile"] .ks-appbar { width:360px; padding-inline:16px !important; }
+ html[data-preview="mobile"] main { width:100% !important; margin:0 !important; padding:0 16px 88px !important; }
+ html[data-preview="mobile"] [data-ui-page-main] { display:block !important; }
+ html[data-preview="mobile"] [data-ui-page-main] > * { grid-column:auto !important; width:100% !important; }
+ html[data-preview="mobile"] .section { display:block !important; margin-top:18px !important; }
+ html[data-preview="mobile"] .pass-card { padding:16px !important; }
+ html[data-preview="mobile"] .history-list { display:block !important; }
+ html[data-preview="mobile"] .history-row { grid-template-columns:minmax(0,1fr) auto !important; }
+ html[data-preview="mobile"] .ks-tabbar { width:360px !important; max-width:360px !important; left:50% !important; right:auto !important; transform:translateX(-50%) !important; }
+}
 </style>
 </head>
 <body data-ui-shell-variant="main" data-ui-shell-root="" data-ui-shell-surface="mobile">
