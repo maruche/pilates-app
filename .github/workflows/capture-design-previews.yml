@@ -1,0 +1,40 @@
+name: Capture design previews
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Download preview images
+        run: bash scripts/prepare-design-previews.sh
+
+      - name: Install Playwright
+        run: |
+          npm init -y
+          npm install playwright
+          npx playwright install --with-deps chromium
+
+      - name: Capture desktop and mobile screenshots
+        run: node scripts/capture-design-previews.mjs
+
+      - name: Upload six screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: pilleo-design-previews
+          path: design-preview/captures/*.png
+          if-no-files-found: error
+          retention-days: 7
