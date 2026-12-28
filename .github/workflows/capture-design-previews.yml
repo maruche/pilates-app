@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   capture:
@@ -31,7 +31,15 @@ jobs:
       - name: Capture desktop and mobile screenshots
         run: node scripts/capture-design-previews.mjs
 
-      - name: Upload six screenshots
+      - name: Publish screenshots to GitHub Pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add design-preview/captures/*.png
+          git commit -m "docs: publish latest design preview screenshots" || echo "No screenshot changes to commit"
+          git push
+
+      - name: Upload six screenshots as downloadable artifact
         uses: actions/upload-artifact@v4
         with:
           name: pilleo-design-previews
