@@ -2,6 +2,11 @@ name: Capture design previews
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'screens/회원/**'
+      - 'scripts/capture-design-previews.mjs'
+      - '.github/workflows/capture-design-previews.yml'
 
 permissions:
   contents: write
