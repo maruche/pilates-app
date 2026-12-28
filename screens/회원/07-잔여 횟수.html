@@ -464,13 +464,68 @@ html[data-preview="mobile"] .ks-tabbar { max-width:360px; }
  html[data-preview="mobile"] .ks-tabbar { width:360px !important; max-width:360px !important; left:50% !important; right:auto !important; transform:translateX(-50%) !important; }
 }
 </style>
+<style id="pilleo-subpage-refresh">
+/* Pilleo Balance subpage refresh */
+html, body { min-height:100%; background:#F7F5EF !important; color:#292D28 !important; }
+body { width:100% !important; max-width:none !important; margin:0 !important; font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif !important; }
+.ks-appbar { height:72px !important; padding:0 max(24px,calc((100% - 1180px)/2)) !important; background:rgba(255,254,250,.96) !important; border-bottom:1px solid #E3E4DA !important; }
+.ks-appbar__brand { color:#292D28 !important; gap:10px !important; }
+.ks-appbar__mark { width:34px !important; height:34px !important; border-radius:11px !important; background:#78866B !important; }
+main { width:min(100% - 48px,1180px) !important; margin:0 auto !important; padding:34px 0 120px !important; }
+[data-ui-page-main] { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:0 24px !important; }
+.page-head { grid-column:1/-1 !important; padding:8px 0 22px !important; border-color:#E3E4DA !important; }
+.page-head h1 { color:#292D28 !important; font-size:clamp(26px,3vw,34px) !important; letter-spacing:-.04em !important; }
+.page-head p { color:#74796F !important; font-size:14px !important; }
+.section { margin-top:26px !important; min-width:0 !important; }
+.section:first-of-type { grid-column:1 !important; }
+.section:nth-of-type(2) { grid-column:2 !important; }
+.section:nth-of-type(3) { grid-column:1/-1 !important; }
+.section-head h2 { color:#292D28 !important; font-size:17px !important; }
+.section-head .count { color:#74796F !important; }
+.pass-card { padding:22px !important; border:1px solid #E3E4DA !important; border-radius:20px !important; background:#FFFEFA !important; box-shadow:0 8px 24px rgba(48,55,42,.045) !important; }
+.pass-name { color:#292D28 !important; font-size:16px !important; }
+.pass-date,.pass-remain .total { color:#74796F !important; }
+.pass-remain .num { color:#536348 !important; }
+.pass-bar { height:8px !important; border-radius:99px !important; background:#E3E4DA !important; }
+.pass-bar span { border-radius:99px !important; background:#78866B !important; }
+.pass-note { border:1px solid #E3E4DA !important; border-radius:12px !important; background:#EEF0E8 !important; color:#536348 !important; }
+.history-list { border:1px solid #E3E4DA !important; border-radius:18px !important; background:#FFFEFA !important; box-shadow:0 8px 24px rgba(48,55,42,.045) !important; }
+.history-row { padding:16px 18px !important; }
+.history-row + .history-row { border-color:#E3E4DA !important; }
+.history-title { color:#292D28 !important; }
+.history-sub { color:#74796F !important; }
+.badge { background:#EEF0E8 !important; color:#536348 !important; }
+.badge.dark { background:#78866B !important; color:#fff !important; }
+.history-delta { color:#536348 !important; }
+.history-delta.minus { color:#74796F !important; }
+.more-link { height:48px !important; border:1px solid #D5DCCF !important; border-radius:999px !important; color:#536348 !important; background:#EEF0E8 !important; }
+.shortcut-grid { gap:14px !important; }
+.shortcut-btn { min-height:52px !important; border-radius:999px !important; }
+.ks-tabbar { position:fixed !important; z-index:100 !important; left:0 !important; right:0 !important; bottom:0 !important; width:100vw !important; max-width:none !important; height:78px !important; margin:0 !important; padding:0 max(16px,calc((100vw - 620px)/2)) !important; display:grid !important; grid-template-columns:repeat(4,minmax(0,1fr)) !important; align-items:center !important; background:rgba(255,254,250,.97) !important; border-top:1px solid #E3E4DA !important; box-shadow:0 -8px 28px rgba(48,55,42,.06) !important; backdrop-filter:blur(14px) !important; }
+.ks-tabbar__item { min-width:0 !important; min-height:58px !important; gap:5px !important; border-radius:16px !important; color:#858B7F !important; font-size:11px !important; }
+.ks-tabbar__item[aria-current="page"] { color:#536348 !important; background:#EEF0E8 !important; font-weight:750 !important; }
+.ks-tabbar__item svg.lucide { width:21px !important; height:21px !important; }
+@media(max-width:760px) {
+ .ks-appbar { height:64px !important; padding:0 20px !important; }
+ main { width:calc(100% - 36px) !important; padding:24px 0 112px !important; }
+ [data-ui-page-main] { display:block !important; }
+ .page-head { padding-top:4px !important; }
+ .page-head h1 { font-size:26px !important; }
+ .section { margin-top:22px !important; }
+ .pass-card { padding:18px !important; border-radius:17px !important; }
+ .history-row { padding:14px !important; }
+ .shortcut-grid { grid-template-columns:1fr 1fr !important; gap:10px !important; }
+ .ks-tabbar { height:72px !important; padding-inline:12px !important; }
+ .ks-tabbar__item { min-height:54px !important; }
+}
+</style>
 </head>
 <body data-ui-shell-variant="main" data-ui-shell-root="" data-ui-shell-surface="mobile">
 
   <header class="ks-appbar" data-ui-shell="appbar-main">
     <div class="ks-appbar__brand">
       <span class="ks-appbar__mark">필</span>
-      <span>가칭은 필레오</span>
+      <span>필레오</span>
     </div>
   </header>
 
