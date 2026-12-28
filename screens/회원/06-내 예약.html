@@ -415,7 +415,22 @@ body {
 <style data-uip-repair="true">svg.lucide, svg[data-lucide] { display: inline-block; vertical-align: middle; }
 </style><script src="https://unpkg.com/lucide@1.7.0/dist/umd/lucide.min.js"></script>
 <script>window.addEventListener('DOMContentLoaded',function(){if(window.lucide)lucide.createIcons();});</script>
-<script>document.documentElement.dataset.preview = new URLSearchParams(location.search).get('view') || 'auto';</script>
+<script>
+    (function () {
+      const view = new URLSearchParams(location.search).get('view');
+      document.documentElement.dataset.preview = view || 'auto';
+      if (!view) return;
+      document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('a[href]').forEach(function (link) {
+          const href = link.getAttribute('href');
+          if (!href || href.startsWith('#') || /^[a-z]+:/i.test(href)) return;
+          const url = new URL(href, location.href);
+          url.searchParams.set('view', view);
+          link.href = url.href;
+        });
+      });
+    })();
+  </script>
 <style id="responsive-preview-fix">
 html[data-preview="desktop"] body { max-width:none; width:100%; background:#f7f5ef; }
 html[data-preview="desktop"] .ks-appbar { padding-inline:max(32px, calc((100% - 1180px)/2)); }
