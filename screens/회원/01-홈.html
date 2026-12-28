@@ -105,6 +105,28 @@
       });
     });
   </script>
+<script>document.documentElement.dataset.preview = new URLSearchParams(location.search).get('view') || 'auto';</script>
+<style id="responsive-preview-fix">
+html[data-preview="mobile"] .site-header { height:64px; }
+html[data-preview="mobile"] .header-inner, html[data-preview="mobile"] main { width:calc(100% - 40px); }
+html[data-preview="mobile"] .header-actions .header-link { display:none; }
+html[data-preview="mobile"] main { padding:26px 0 calc(112px + env(safe-area-inset-bottom)); }
+html[data-preview="mobile"] .greeting { font-size:26px; }
+html[data-preview="mobile"] .hero-grid { grid-template-columns:1fr; gap:14px; margin:20px 0 28px; }
+html[data-preview="mobile"] .hero-photo { order:-1; height:190px; }
+html[data-preview="mobile"] .pass-card { padding:21px 22px; border-radius:24px; }
+html[data-preview="mobile"] .pass-number { margin-top:8px; font-size:60px; }
+html[data-preview="mobile"] .pass-progress { margin-top:16px; }
+html[data-preview="mobile"] .class-list { grid-template-columns:1fr; gap:9px; }
+html[data-preview="mobile"] .class-card { padding:14px 16px; border-radius:18px; }
+html[data-preview="mobile"] .class-name { white-space:normal; }
+html[data-preview="mobile"] .quick-actions { gap:9px; margin-top:20px; }
+html[data-preview="mobile"] .quick-link { min-height:50px; gap:6px; font-size:12px; }
+html[data-preview="mobile"] .notice { align-items:flex-start; padding:13px; }
+html[data-preview="mobile"] .notice p { line-height:1.55; }
+html[data-preview="mobile"] .bottom-nav { height:68px; }
+html[data-preview="mobile"] .bottom-inner { width:100%; }
+</style>
 </head>
 <body>
   <header class="site-header">
