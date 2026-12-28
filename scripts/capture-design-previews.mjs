@@ -8,7 +8,7 @@ const out = resolve(root, 'design-preview/captures');
 await mkdir(out, { recursive: true });
 const browser = await chromium.launch({ headless: true });
 for (const variant of ['a', 'b', 'c']) {
-  const page = await browser.newPage({ deviceScaleFactor: 1 });
+  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 });
   const file = pathToFileURL(resolve(root, `design-preview/${variant}.html`)).href;
   await page.goto(file, { waitUntil: 'networkidle' });
   await page.screenshot({ path: resolve(out, `${variant}-desktop-1440.png`), fullPage: true });
