@@ -465,13 +465,63 @@ html[data-preview="mobile"] .ks-tabbar { max-width:360px; }
  html[data-preview="mobile"] .ks-tabbar { width:360px !important; max-width:360px !important; left:50% !important; right:auto !important; transform:translateX(-50%) !important; }
 }
 </style>
+<style id="pilleo-subpage-refresh">
+/* Pilleo Balance subpage refresh */
+html, body { min-height:100%; background:#F7F5EF !important; color:#292D28 !important; }
+body { width:100% !important; max-width:none !important; margin:0 !important; font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif !important; }
+.ks-appbar { height:72px !important; padding:0 max(24px,calc((100% - 1180px)/2)) !important; background:rgba(255,254,250,.96) !important; border-bottom:1px solid #E3E4DA !important; }
+.ks-appbar__brand { color:#292D28 !important; gap:10px !important; }
+.ks-appbar__mark { width:34px !important; height:34px !important; border-radius:11px !important; background:#78866B !important; }
+main { width:min(100% - 48px,1180px) !important; margin:0 auto !important; padding:34px 0 120px !important; }
+.page-head { padding:8px 0 22px !important; border-color:#E3E4DA !important; }
+.page-head h1 { color:#292D28 !important; font-size:clamp(26px,3vw,34px) !important; letter-spacing:-.04em !important; }
+.page-head p { color:#74796F !important; font-size:14px !important; }
+.summary { padding:22px 24px !important; border:1px solid #DCE2D5 !important; border-radius:22px !important; background:#78866B !important; box-shadow:0 12px 30px rgba(48,55,42,.10) !important; }
+.summary-label,.summary-value,.summary-value span { color:#fff !important; }
+.summary-link { border:1px solid rgba(255,255,255,.4) !important; border-radius:999px !important; color:#536348 !important; background:#FFFEFA !important; height:42px !important; padding:0 18px !important; }
+.filter-row { margin-top:24px !important; }
+.tabs { gap:8px !important; flex-wrap:wrap !important; }
+.tab { height:40px !important; padding:0 18px !important; border:1px solid #E3E4DA !important; border-radius:999px !important; color:#74796F !important; background:#FFFEFA !important; }
+.tab.is-active { border-color:#78866B !important; background:#78866B !important; color:white !important; }
+.sort-select { height:40px !important; border:1px solid #E3E4DA !important; border-radius:12px !important; background:#FFFEFA !important; color:#292D28 !important; }
+.count-row { margin-top:20px !important; color:#74796F !important; }
+.list { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:16px !important; margin-top:14px !important; }
+.res-card { padding:22px !important; border:1px solid #E3E4DA !important; border-radius:20px !important; background:#FFFEFA !important; box-shadow:0 8px 24px rgba(48,55,42,.045) !important; }
+.res-title { color:#292D28 !important; font-size:17px !important; }
+.badge-reserved { background:#78866B !important; color:#fff !important; }
+.badge-canceled { background:#EEF0E8 !important; color:#74796F !important; }
+.meta-row { color:#74796F !important; }
+.meta-row svg { color:#78866B !important; }
+.res-foot { border-color:#E3E4DA !important; }
+.btn-cancel { border-color:#D8DED1 !important; border-radius:999px !important; color:#536348 !important; background:#EEF0E8 !important; }
+.more-wrap { grid-column:1/-1 !important; }
+.ks-tabbar { position:fixed !important; z-index:100 !important; left:0 !important; right:0 !important; bottom:0 !important; width:100vw !important; max-width:none !important; height:78px !important; margin:0 !important; padding:0 max(16px,calc((100vw - 620px)/2)) !important; display:grid !important; grid-template-columns:repeat(4,minmax(0,1fr)) !important; align-items:center !important; background:rgba(255,254,250,.97) !important; border-top:1px solid #E3E4DA !important; box-shadow:0 -8px 28px rgba(48,55,42,.06) !important; backdrop-filter:blur(14px) !important; }
+.ks-tabbar__item { min-width:0 !important; min-height:58px !important; gap:5px !important; border-radius:16px !important; color:#858B7F !important; font-size:11px !important; }
+.ks-tabbar__item[aria-current="page"] { color:#536348 !important; background:#EEF0E8 !important; font-weight:750 !important; }
+.ks-tabbar__item svg.lucide { width:21px !important; height:21px !important; }
+@media(max-width:760px) {
+ .ks-appbar { height:64px !important; padding:0 20px !important; }
+ main { width:calc(100% - 36px) !important; padding:24px 0 112px !important; }
+ .page-head { padding-top:4px !important; }
+ .page-head h1 { font-size:26px !important; }
+ .summary { padding:18px !important; border-radius:18px !important; }
+ .filter-row { align-items:flex-start !important; flex-wrap:wrap !important; }
+ .tabs { width:100% !important; }
+ .tab { flex:1 1 auto !important; justify-content:center !important; padding:0 12px !important; }
+ .sort-wrap { margin-left:auto !important; }
+ .list { display:flex !important; flex-direction:column !important; gap:12px !important; }
+ .res-card { padding:17px !important; border-radius:17px !important; }
+ .ks-tabbar { height:72px !important; padding-inline:12px !important; }
+ .ks-tabbar__item { min-height:54px !important; }
+}
+</style>
 </head>
 <body data-ui-shell-variant="main" data-ui-shell-root="" data-ui-shell-surface="mobile">
 
   <header class="ks-appbar" data-ui-shell="appbar-main">
     <div class="ks-appbar__brand">
       <span class="ks-appbar__mark">필</span>
-      <span>가칭은 필레오</span>
+      <span>필레오</span>
     </div>
   </header>
 
