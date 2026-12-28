@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ko"><head><style data-uip-mobile-base="">/* MOBILE_BASE_CSS_START */
+:where(*, *::before, *::after){box-sizing:border-box}
+:where(img, video){max-width:100%}
+:where(input:not([type=checkbox],[type=radio],[type=range],[type=hidden],[type=submit],[type=button],[type=reset],[type=image],[type=color]), select, textarea){display:block;width:100%;min-width:0;max-width:100%}
+:where(:is([class~="row"], [class*="-row"], [class*="row-"], [class*="inline"], [class*="search"], [class*="input-group"], [class*="input-wrap"], [class*="field-wrap"]) > :is(input:not([type=checkbox],[type=radio],[type=range],[type=hidden],[type=submit],[type=button],[type=reset],[type=image],[type=color]), select)){flex:1 1 0%;min-width:0}
+:where(:has(> input + button, > button + input, > input + select, > select + input) > :is(input:not([type=checkbox],[type=radio],[type=range],[type=hidden],[type=submit],[type=button],[type=reset],[type=image],[type=color]), select)){flex:1 1 0%;min-width:0}
+:where(:is(form, section, main, [class~="form"], [class*="form-"], [class*="-form"]):not([class*="search"], [role="search"], :has(> input:first-child + button:last-child, > button:first-child + input:last-child, > select:first-child + button:last-child)) > button:not([class*="icon"], [class*="close"], [class*="back"], [class*="chip"], [class*="tab"])){width:100%}
+:where(button:is([class*="select-row"], [class*="select-btn"], [class*="select-box"], [class*="selectbox"], [class*="select-field"], [class*="picker"], [class*="dropdown-toggle"], [class~="row"], [class*="-row"])){width:100%}
+/* MOBILE_BASE_CSS_END */</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>잔여 횟수 변경 이력</title>
+
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  body {
+    width: 100%;
+    max-width: 360px;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    color: #333;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  main {
+    display: block;
+    width: 100%;
+    padding: 0 16px 32px;
+  }
+
+  /* 페이지 머리 */
+  .page-head {
+    padding-top: 18px;
+  }
+
+  .crumb {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: #999;
+    margin-bottom: 10px;
+  }
+
+  .crumb svg.lucide {
+    width: 12px;
+    height: 12px;
+    stroke-width: 2;
+    color: #aaa;
+  }
+
+  .page-head h1 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #111;
+    letter-spacing: -0.02em;
+    line-height: 1.35;
+  }
+
+  .page-head p {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #777;
+  }
+
+  .divider {
+    height: 1px;
+    background: #eee;
+    margin-top: 16px;
+  }
+
+  /* 수강권 요약 카드 */
+  .pass-card {
+    margin-top: 18px;
+    background: #f5f5f5;
+    border-radius: 12px;
+    padding: 16px;
+  }
+
+  .pass-card .pass-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #111;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .pass-card .pass-name svg.lucide {
+    width: 15px;
+    height: 15px;
+    color: #555;
+    stroke-width: 2;
+  }
+
+  .pass-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .stat {
+    min-width: 0;
+  }
+
+  .stat .label {
+    font-size: 11px;
+    color: #777;
+    letter-spacing: -0.01em;
+  }
+
+  .stat .value {
+    margin-top: 3px;
+    font-size: 17px;
+    font-weight: 700;
+    color: #111;
+    letter-spacing: -0.02em;
+  }
+
+  .stat .value small {
+    font-size: 11px;
+    font-weight: 500;
+    color: #777;
+    margin-left: 2px;
+  }
+
+  .stat .value.date {
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+  }
+
+  /* 섹션 제목 */
+  .section-title {
+    margin-top: 22px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .section-title h2 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #111;
+    letter-spacing: -0.01em;
+  }
+
+  .section-title .count {
+    font-size: 12px;
+    color: #777;
+  }
+
+  /* 이력 목록 */
+  .history-list {
+    margin-top: 12px;
+    border-top: 1px solid #eee;
+  }
+
+  .history-row {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px 0;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+  }
+
+  .row-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: #eee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .row-icon svg.lucide {
+    width: 16px;
+    height: 16px;
+    color: #555;
+    stroke-width: 2;
+  }
+
+  .row-body {
+    min-width: 0;
+  }
+
+  .row-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    height: 20px;
+    padding: 0 7px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    background: #eee;
+    color: #333;
+  }
+
+  .badge.dark {
+    background: #111;
+    color: #fff;
+  }
+
+  .badge.outline {
+    background: #fff;
+    border: 1px solid #ccc;
+    color: #555;
+  }
+
+  .row-date {
+    font-size: 12px;
+    color: #777;
+    margin-top: 5px;
+    letter-spacing: -0.01em;
+  }
+
+  .row-reason {
+    font-size: 13px;
+    color: #333;
+    margin-top: 4px;
+    overflow-wrap: anywhere;
+  }
+
+  .row-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    margin-top: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #111;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .row-link svg.lucide {
+    width: 12px;
+    height: 12px;
+    stroke-width: 2.2;
+  }
+
+  .row-delta {
+    font-size: 15px;
+    font-weight: 700;
+    color: #111;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    padding-top: 2px;
+  }
+
+  .row-delta.plus {
+    color: #333;
+  }
+
+  /* 더 보기 */
+  .more-wrap {
+    margin-top: 18px;
+  }
+
+  .btn-more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    height: 48px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+    color: #333;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  .btn-more svg.lucide {
+    width: 16px;
+    height: 16px;
+    stroke-width: 2;
+    color: #555;
+  }
+
+  /* 하단 보조 */
+  .support {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid #eee;
+  }
+
+  .support p {
+    font-size: 12px;
+    color: #777;
+    line-height: 1.6;
+  }
+
+  .btn-back {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    height: 48px;
+    margin-top: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #111;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  .btn-back svg.lucide {
+    width: 16px;
+    height: 16px;
+    stroke-width: 2;
+    color: #fff;
+  }
+</style><style data-ui-page-fit="">[data-ui-page-main]{width:100%;min-width:0;box-sizing:border-box}[data-ui-page-main]>*{max-width:100%;box-sizing:border-box}</style><style data-ui-shell-style="">
+/* MOBILE_BASE_CSS_START */
+:where(*, *::before, *::after){box-sizing:border-box}
+/* MOBILE_BASE_CSS_END */
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+    height: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+body {
+    width: 100%;
+    max-width: 360px;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    color: #333;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+/* ===== 공통 셸 (ks-) ===== */
+  .ks-appbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    height: 56px;
+    padding: 0 16px;
+    background: #fff;
+    border-bottom: 1px solid #eee;
+  }
+.ks-appbar__brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #111;
+    letter-spacing: -0.02em;
+  }
+.ks-appbar__mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: #111;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+  }
+.ks-appbar-sub {
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    align-items: center;
+    height: 56px;
+    padding: 0 16px;
+    background: #fff;
+    border-bottom: 1px solid #eee;
+  }
+.ks-appbar-sub[hidden] { display: none; }
+.ks-appbar-sub__title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #111;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+.ks-tabbar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    height: 56px;
+    max-width: 360px;
+    margin: 0 auto;
+    background: #fff;
+    border-top: 1px solid #eee;
+  }
+.ks-tabbar__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    text-decoration: none;
+    color: #999;
+    font-size: 11px;
+    font-weight: 500;
+  }
+.ks-tabbar__item svg.lucide {
+    width: 20px;
+    height: 20px;
+    stroke-width: 1.8;
+  }
+.ks-tabbar__item[aria-current="page"] {
+    color: #111;
+    font-weight: 700;
+  }
+</style>
+<style data-uip-repair="true">svg.lucide, svg[data-lucide] { display: inline-block; vertical-align: middle; }
+</style><script src="https://unpkg.com/lucide@1.7.0/dist/umd/lucide.min.js"></script>
+<script>window.addEventListener('DOMContentLoaded',function(){if(window.lucide)lucide.createIcons();});</script>
+</head>
+<body data-ui-shell-variant="main" data-ui-shell-root="" data-ui-shell-surface="mobile">
+
+  <header class="ks-appbar" data-ui-shell="appbar-main">
+    <div class="ks-appbar__brand">
+      <span class="ks-appbar__mark">필</span>
+      <span>가칭은 필레오</span>
+    </div>
+  </header>
+
+  
+
+  <main data-ui-shell-slot="content"><div data-ui-page-main=""><div class="page-head">
+    <div class="crumb">
+      <span>잔여 횟수</span>
+      <i data-lucide="chevron-right"></i>
+      <span>변경 이력</span>
+    </div>
+    <h1>잔여 횟수 변경 이력</h1>
+    <p>선택한 수강권의 차감·복구·조정 내역을 시간순으로 확인합니다.</p>
+    <div class="divider"></div>
+  </div>
+
+  <section class="pass-card">
+    <div class="pass-name">
+      <i data-lucide="ticket"></i>
+      <span>10회 정규 수강권</span>
+    </div>
+    <div class="pass-stats">
+      <div class="stat">
+        <div class="label">총 횟수</div>
+        <div class="value">10<small>회</small></div>
+      </div>
+      <div class="stat">
+        <div class="label">잔여 횟수</div>
+        <div class="value">6<small>회</small></div>
+      </div>
+      <div class="stat">
+        <div class="label">등록일</div>
+        <div class="value date">2026.09.14</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-title">
+    <h2>변경 이력</h2>
+    <span class="count">총 4건</span>
+  </div>
+
+  <div class="history-list">
+    <div class="history-row">
+      <div class="row-icon">
+        <i data-lucide="minus"></i>
+      </div>
+      <div class="row-body">
+        <div class="row-top">
+          <span class="badge dark">차감</span>
+        </div>
+        <div class="row-date">2026.10.02 14:30</div>
+        <div class="row-reason">코어 밸런스 10:00 수업 예약</div>
+        <button type="button" class="row-link" data-ui-nav-key="8610" onclick="location.href='06-%EB%82%B4%20%EC%98%88%EC%95%BD.html';return false;" data-proto-link>
+          관련 예약
+          <i data-lucide="chevron-right"></i>
+        </button>
+      </div>
+      <div class="row-delta">-1</div>
+    </div>
+
+    <div class="history-row">
+      <div class="row-icon">
+        <i data-lucide="plus"></i>
+      </div>
+      <div class="row-body">
+        <div class="row-top">
+          <span class="badge outline">복구</span>
+        </div>
+        <div class="row-date">2026.09.29 09:12</div>
+        <div class="row-reason">예약 취소로 횟수 복구</div>
+        <button type="button" class="row-link" data-ui-nav-key="8610" onclick="location.href='06-%EB%82%B4%20%EC%98%88%EC%95%BD.html';return false;" data-proto-link>
+          관련 예약
+          <i data-lucide="chevron-right"></i>
+        </button>
+      </div>
+      <div class="row-delta plus">+1</div>
+    </div>
+
+    <div class="history-row">
+      <div class="row-icon">
+        <i data-lucide="minus"></i>
+      </div>
+      <div class="row-body">
+        <div class="row-top">
+          <span class="badge dark">차감</span>
+        </div>
+        <div class="row-date">2026.09.26 18:05</div>
+        <div class="row-reason">스트레칭 플로우 19:00 수업 예약</div>
+        <button type="button" class="row-link" data-ui-nav-key="8610" onclick="location.href='06-%EB%82%B4%20%EC%98%88%EC%95%BD.html';return false;" data-proto-link>
+          관련 예약
+          <i data-lucide="chevron-right"></i>
+        </button>
+      </div>
+      <div class="row-delta">-1</div>
+    </div>
+
+    <div class="history-row">
+      <div class="row-icon">
+        <i data-lucide="sliders-horizontal"></i>
+      </div>
+      <div class="row-body">
+        <div class="row-top">
+          <span class="badge">조정</span>
+        </div>
+        <div class="row-date">2026.09.14 11:20</div>
+        <div class="row-reason">수강권 등록 · 운영자 조정</div>
+      </div>
+      <div class="row-delta plus">+10</div>
+    </div>
+  </div>
+
+  <div class="more-wrap">
+    <button type="button" class="btn-more">
+      <i data-lucide="chevron-down"></i>
+      이력 더 보기
+    </button>
+  </div>
+
+  <div class="support">
+    <p>본인 수강권의 변경 이력만 조회됩니다. 이력은 차감·복구·조정 순으로 시간순 정렬됩니다.</p>
+    <button type="button" class="btn-back" data-ui-nav-key="8611" onclick="location.href='07-%EC%9E%94%EC%97%AC%20%ED%9A%9F%EC%88%98.html';return false;" data-proto-link>
+      <i data-lucide="arrow-left"></i>
+      잔여 횟수로
+    </button>
+  </div></div></main>
+
+  <nav class="ks-tabbar" data-ui-shell="tabbar">
+    <a class="ks-tabbar__item" href="01-%ED%99%88.html" data-ui-nav-key="8606" data-proto-link>
+      <i data-lucide="house"></i>
+      <span>홈</span>
+    </a>
+    <a class="ks-tabbar__item" href="02-%EC%88%98%EC%97%85%20%EC%8B%9C%EA%B0%84%ED%91%9C.html" data-ui-nav-key="8609" data-proto-link>
+      <i data-lucide="calendar-days"></i>
+      <span>시간표</span>
+    </a>
+    <a class="ks-tabbar__item" href="06-%EB%82%B4%20%EC%98%88%EC%95%BD.html" data-ui-nav-key="8610" data-proto-link>
+      <i data-lucide="bookmark-check"></i>
+      <span>내 예약</span>
+    </a>
+    <a aria-current="page" class="ks-tabbar__item" href="07-%EC%9E%94%EC%97%AC%20%ED%9A%9F%EC%88%98.html" data-ui-nav-key="8611" data-proto-link>
+      <i data-lucide="ticket"></i>
+      <span>잔여 횟수</span>
+    </a>
+  </nav>
+
+  
+
+</body></html>

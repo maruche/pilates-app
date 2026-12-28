@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ko"><head><style data-uip-mobile-base="">/* MOBILE_BASE_CSS_START */
+:where(*, *::before, *::after){box-sizing:border-box}
+:where(img, video){max-width:100%}
+:where(input:not([type=checkbox],[type=radio],[type=range],[type=hidden],[type=submit],[type=button],[type=reset],[type=image],[type=color]), select, textarea){display:block;width:100%;min-width:0;max-width:100%}
+:where(:is([class~="row"], [class*="-row"], [class*="row-"], [class*="inline"], [class*="search"], [class*="input-group"], [class*="input-wrap"], [class*="field-wrap"]) > :is(input:not([type=checkbox],[type=radio],[type=range],[type=hidden],[type=submit],[type=button],[type=reset],[type=image],[type=color]), select)){flex:1 1 0%;min-width:0}
+:where(:has(> input + button, > button + input, > input + select, > select + input) > :is(input:not([type=checkbox],[type=radio],[type=range],[type=hidden],[type=submit],[type=button],[type=reset],[type=image],[type=color]), select)){flex:1 1 0%;min-width:0}
+:where(:is(form, section, main, [class~="form"], [class*="form-"], [class*="-form"]):not([class*="search"], [role="search"], :has(> input:first-child + button:last-child, > button:first-child + input:last-child, > select:first-child + button:last-child)) > button:not([class*="icon"], [class*="close"], [class*="back"], [class*="chip"], [class*="tab"])){width:100%}
+:where(button:is([class*="select-row"], [class*="select-btn"], [class*="select-box"], [class*="selectbox"], [class*="select-field"], [class*="picker"], [class*="dropdown-toggle"], [class~="row"], [class*="-row"])){width:100%}
+/* MOBILE_BASE_CSS_END */</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>회원가입</title>
+
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%;
+    height: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: #fff;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    color: #333;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app-bar {
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    align-items: center;
+    height: 56px;
+    padding: 0 16px;
+    border-bottom: 1px solid #eee;
+    background: #fff;
+  }
+
+  .app-bar .leading {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .app-bar .back-btn {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: #111;
+    cursor: pointer;
+    margin-left: -10px;
+  }
+
+  .app-bar .back-btn svg.lucide {
+    width: 22px;
+    height: 22px;
+    stroke-width: 2;
+  }
+
+  .app-bar .title {
+    text-align: center;
+    font-size: 18px;
+    font-weight: 600;
+    color: #111;
+    letter-spacing: -0.02em;
+  }
+
+  .app-bar .trailing {
+    width: 44px;
+    height: 44px;
+  }
+
+  main {
+    padding: 0 16px 32px;
+  }
+
+  .intro {
+    margin-top: 18px;
+  }
+
+  .intro h1 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #111;
+    letter-spacing: -0.02em;
+    line-height: 1.35;
+  }
+
+  .intro p {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #777;
+    line-height: 1.5;
+  }
+
+  form {
+    margin-top: 18px;
+  }
+
+  .field {
+    margin-bottom: 16px;
+  }
+
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+  }
+
+  .field label .req {
+    color: #999;
+    font-weight: 500;
+    font-size: 12px;
+    margin-left: 2px;
+  }
+
+  .field input[type="text"],
+  .field input[type="tel"],
+  .field input[type="password"] {
+    display: block;
+    width: 100%;
+    height: 48px;
+    padding: 0 16px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 15px;
+    color: #111;
+    font-family: inherit;
+    outline: none;
+  }
+
+  .field input::placeholder {
+    color: #999;
+  }
+
+  .field input:focus {
+    border-color: #111;
+  }
+
+  .input-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  .input-row input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .input-row .check-btn {
+    flex: none;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+    color: #333;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .pw-wrap {
+    position: relative;
+  }
+
+  .pw-wrap input {
+    padding-right: 48px;
+  }
+
+  .pw-wrap .toggle {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: #999;
+    cursor: pointer;
+  }
+
+  .pw-wrap .toggle svg.lucide {
+    width: 18px;
+    height: 18px;
+  }
+
+  .agree-block {
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid #eee;
+  }
+
+  .agree-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+  }
+
+  .agree-row input[type="checkbox"] {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin-top: 1px;
+    accent-color: #111;
+    cursor: pointer;
+  }
+
+  .agree-row .agree-text {
+    flex: 1;
+    min-width: 0;
+    font-size: 13px;
+    color: #333;
+    line-height: 1.5;
+  }
+
+  .agree-row .agree-text .tag {
+    color: #777;
+    font-size: 12px;
+    margin-left: 2px;
+  }
+
+  .agree-row .agree-text .sub {
+    display: block;
+    margin-top: 2px;
+    font-size: 12px;
+    color: #999;
+  }
+
+  .cta {
+    margin-top: 24px;
+  }
+
+  .btn-primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    background: #111;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    letter-spacing: -0.01em;
+  }
+
+  .login-link {
+    margin-top: 14px;
+    text-align: center;
+    font-size: 13px;
+    color: #777;
+  }
+
+  .login-link a {
+    color: #111;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    margin-left: 4px;
+  }
+
+  .notice {
+    margin-top: 20px;
+    padding: 12px 14px;
+    background: #f5f5f5;
+    border-radius: 8px;
+    font-size: 12px;
+    color: #777;
+    line-height: 1.55;
+  }
+</style><style data-ui-page-fit="">[data-ui-page-main]{width:100%;min-width:0;box-sizing:border-box}[data-ui-page-main]>*{max-width:100%;box-sizing:border-box}</style><style data-ui-shell-style="">
+/* MOBILE_BASE_CSS_START */
+:where(*, *::before, *::after){box-sizing:border-box}
+/* MOBILE_BASE_CSS_END */
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+    height: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+body {
+    width: 100%;
+    max-width: 360px;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    color: #333;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+/* ===== 공통 셸 (ks-) ===== */
+  .ks-appbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    height: 56px;
+    padding: 0 16px;
+    background: #fff;
+    border-bottom: 1px solid #eee;
+  }
+.ks-appbar__brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #111;
+    letter-spacing: -0.02em;
+  }
+.ks-appbar__mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: #111;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+  }
+.ks-appbar-sub {
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    align-items: center;
+    height: 56px;
+    padding: 0 16px;
+    background: #fff;
+    border-bottom: 1px solid #eee;
+  }
+.ks-appbar-sub[hidden] { display: none; }
+.ks-appbar-sub__title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #111;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+.ks-tabbar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    height: 56px;
+    max-width: 360px;
+    margin: 0 auto;
+    background: #fff;
+    border-top: 1px solid #eee;
+  }
+.ks-tabbar__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    text-decoration: none;
+    color: #999;
+    font-size: 11px;
+    font-weight: 500;
+  }
+.ks-tabbar__item svg.lucide {
+    width: 20px;
+    height: 20px;
+    stroke-width: 1.8;
+  }
+.ks-tabbar__item[aria-current="page"] {
+    color: #111;
+    font-weight: 700;
+  }
+</style>
+<style data-uip-repair="true">svg.lucide, svg[data-lucide] { display: inline-block; vertical-align: middle; }
+</style><script src="https://unpkg.com/lucide@1.7.0/dist/umd/lucide.min.js"></script>
+<script>window.addEventListener('DOMContentLoaded',function(){if(window.lucide)lucide.createIcons();});</script>
+</head>
+<body data-ui-shell-variant="sub" data-ui-shell-root="" data-ui-shell-surface="mobile">
+
+  
+
+  <header class="ks-appbar-sub" data-ui-shell="appbar-sub">
+    <button type="button" aria-label="뒤로가기"></button>
+    <h1 class="ks-appbar-sub__title" data-ui-shell-title="">회원가입</h1>
+    <span></span>
+  </header>
+
+  <main data-ui-shell-slot="content"><div data-ui-page-main=""><section class="intro">
+    <h1>필레오 회원가입</h1>
+    <p>수업 예약과 잔여 횟수 확인을 위해 기본 정보를 입력해 주세요.</p>
+  </section>
+
+  <form>
+    <div class="field">
+      <label for="name">이름<span class="req">(필수)</span></label>
+      <input type="text" id="name" name="name" placeholder="이름을 입력해 주세요" autocomplete="name">
+    </div>
+
+    <div class="field">
+      <label for="phone">연락처<span class="req">(필수)</span></label>
+      <input type="tel" id="phone" name="phone" placeholder="010-0000-0000" autocomplete="tel">
+    </div>
+
+    <div class="field">
+      <label for="userid">아이디<span class="req">(필수)</span></label>
+      <div class="input-row">
+        <input type="text" id="userid" name="userid" placeholder="아이디를 입력해 주세요" autocomplete="username">
+        <button type="button" class="check-btn">중복 확인</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="password">비밀번호<span class="req">(필수)</span></label>
+      <div class="pw-wrap">
+        <input type="password" id="password" name="password" placeholder="비밀번호를 입력해 주세요" autocomplete="new-password">
+        <button type="button" class="toggle" aria-label="비밀번호 표시">
+          <i data-lucide="eye"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="password-confirm">비밀번호 확인<span class="req">(필수)</span></label>
+      <div class="pw-wrap">
+        <input type="password" id="password-confirm" name="password-confirm" placeholder="비밀번호를 다시 입력해 주세요" autocomplete="new-password">
+        <button type="button" class="toggle" aria-label="비밀번호 표시">
+          <i data-lucide="eye"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="agree-block">
+      <div class="agree-row">
+        <input type="checkbox" id="agree-privacy" name="agree-privacy">
+        <label class="agree-text" for="agree-privacy">
+          개인정보 수집·이용 동의<span class="tag">(필수)</span>
+          <span class="sub">이름, 연락처, 아이디를 수집하며 서비스 제공 목적으로 이용합니다.</span>
+        </label>
+      </div>
+      <div class="agree-row">
+        <input type="checkbox" id="agree-marketing" name="agree-marketing">
+        <label class="agree-text" for="agree-marketing">
+          마케팅 수신 동의<span class="tag">(선택)</span>
+          <span class="sub">수업 안내와 이벤트 소식을 받아볼 수 있습니다.</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="cta">
+      <button type="submit" class="btn-primary" data-ui-nav-key="8608" onclick="location.href='10-%EB%A1%9C%EA%B7%B8%EC%9D%B8.html';return false;" data-proto-link>다음</button>
+    </div>
+
+    <p class="login-link">
+      이미 계정이 있으신가요?
+      <a href="10-%EB%A1%9C%EA%B7%B8%EC%9D%B8.html" data-ui-nav-key="8608" data-proto-link>로그인</a>
+    </p>
+  </form>
+
+  <div class="notice">
+    가입 후 로그인 화면으로 이동합니다. 입력하신 정보는 서비스 제공 목적으로만 사용됩니다.
+  </div></div></main>
+
+  
+
+  
+
+</body></html>

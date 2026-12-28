@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>수업 상세 (수업 관리)</title>
+
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%;
+    max-width: 1920px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    color: #333;
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  main {
+    width: 100%;
+    padding: 24px 24px 32px 24px;
+  }
+
+  /* ---------- 페이지 머리 ---------- */
+  .page-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #eee;
+  }
+
+  .crumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #999;
+    margin-bottom: 8px;
+  }
+  .crumb svg.lucide { width: 12px; height: 12px; stroke-width: 2; color: #ccc; }
+  .crumb .sep { color: #ccc; }
+  .crumb .cur { color: #555; }
+
+  .title-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  h1 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #111;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+
+  .head-desc {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #777;
+  }
+
+  .head-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    padding-top: 22px;
+  }
+
+  /* ---------- 버튼 ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 48px;
+    padding: 0 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    border: 1px solid transparent;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.12s ease, border-color 0.12s ease;
+  }
+  .btn svg.lucide { width: 16px; height: 16px; stroke-width: 2; }
+
+  .btn-primary { background: #111; color: #fff; border-color: #111; }
+  .btn-primary:hover { background: #333; border-color: #333; }
+
+  .btn-secondary { background: #fff; color: #333; border-color: #ccc; }
+  .btn-secondary:hover { background: #f5f5f5; }
+
+  .btn-sm { height: 36px; padding: 0 14px; font-size: 13px; border-radius: 6px; }
+
+  /* ---------- 배지 ---------- */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 26px;
+    padding: 0 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .badge-active { background: #111; color: #fff; }
+  .badge-muted { background: #eee; color: #555; }
+  .badge-line { background: #fff; color: #555; border: 1px solid #ccc; }
+  .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+  /* ---------- 섹션 ---------- */
+  .section { margin-top: 20px; }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+
+  h2 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #111;
+    letter-spacing: -0.01em;
+  }
+
+  .section-sub {
+    font-size: 12px;
+    color: #777;
+  }
+
+  /* ---------- 카드 ---------- */
+  .card {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  /* ---------- 정보 표 ---------- */
+  .info-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  .info-table th,
+  .info-table td {
+    padding: 14px 20px;
+    text-align: left;
+    font-size: 14px;
+    vertical-align: middle;
+    border-bottom: 1px solid #eee;
+  }
+  .info-table tr:last-child th,
+  .info-table tr:last-child td { border-bottom: none; }
+
+  .info-table th {
+    width: 160px;
+    background: #f5f5f5;
+    color: #777;
+    font-weight: 600;
+    font-size: 13px;
+    border-right: 1px solid #eee;
+  }
+  .info-table td { color: #333; font-weight: 500; }
+
+  .info-table .val-strong { color: #111; font-weight: 700; }
+  .info-table .val-muted { color: #777; font-weight: 400; }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .info-grid .info-table { border-right: 1px solid #eee; }
+  .info-grid .info-table:last-child { border-right: none; }
+
+  /* ---------- 지표 카드 ---------- */
+  .metric-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .metric-card {
+    background: #f5f5f5;
+    border-radius: 10px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .metric-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: #fff;
+    border: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .metric-icon svg.lucide { width: 18px; height: 18px; stroke-width: 2; color: #555; }
+
+  .metric-body { min-width: 0; }
+  .metric-label { font-size: 12px; color: #777; margin-bottom: 4px; }
+  .metric-value { font-size: 22px; font-weight: 700; color: #111; line-height: 1.2; letter-spacing: -0.02em; }
+  .metric-value .unit { font-size: 13px; font-weight: 500; color: #777; margin-left: 2px; }
+
+  /* ---------- 데이터 표 ---------- */
+  .table-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 20px;
+    border-bottom: 1px solid #eee;
+  }
+  .table-summary { font-size: 13px; color: #777; }
+  .table-summary strong { color: #111; font-weight: 700; }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  .data-table thead th {
+    padding: 12px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #555;
+    text-align: center;
+    background: #fff;
+    border-top: 2px solid #111;
+    border-bottom: 1px solid #eee;
+    white-space: nowrap;
+  }
+  .data-table tbody td {
+    padding: 0 16px;
+    height: 52px;
+    font-size: 14px;
+    color: #333;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .data-table tbody tr:last-child td { border-bottom: none; }
+  .data-table tbody tr:hover { background: #fafafa; }
+
+  .data-table .col-name { text-align: left; font-weight: 600; color: #111; }
+  .data-table .col-muted { color: #777; }
+
+  .cell-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .icon-btn {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: #fff;
+    cursor: pointer;
+    color: #555;
+  }
+  .icon-btn:hover { background: #f5f5f5; }
+  .icon-btn svg.lucide { width: 15px; height: 15px; stroke-width: 2; }
+
+  /* ---------- 하단 버튼 영역 ---------- */
+  .foot-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+  }
+  .foot-actions .right { display: flex; align-items: center; gap: 8px; }
+
+  /* ---------- 안내 ---------- */
+  .notice {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 10px;
+    align-items: flex-start;
+    margin-top: 20px;
+    padding: 14px 18px;
+    background: #f5f5f5;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #555;
+    line-height: 1.6;
+  }
+  .notice svg.lucide { width: 18px; height: 18px; stroke-width: 2; color: #777; margin-top: 1px; }
+  .notice strong { color: #111; font-weight: 700; }
+
+  @media (max-width: 1200px) {
+    .metric-row { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .info-grid { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .info-grid .info-table { border-right: none; }
+  }
+</style><style data-ui-page-fit="">[data-ui-page-main]{width:100%;min-width:0;box-sizing:border-box}[data-ui-page-main]>*{max-width:100%;box-sizing:border-box}</style><style data-ui-shell-style="">
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+    width: 100%;
+    max-width: 1920px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    margin: 0;
+    padding: 0;
+  }
+body {
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #fff;
+    color: #333;
+    font-size: 14px;
+    line-height: 1.5;
+    display: flex;
+    min-height: 100vh;
+  }
+/* ===== 공통 셸 (ks-) ===== */
+  .ks-lnb {
+    width: 240px;
+    flex: 0 0 240px;
+    background: #111;
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+  }
+.ks-lnb__brand {
+    height: 64px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 20px;
+    border-bottom: 1px solid #333;
+  }
+.ks-lnb__logo {
+    width: 32px;
+    height: 32px;
+    border: 1px solid #777;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: #ccc;
+    letter-spacing: 0.5px;
+    flex: 0 0 32px;
+  }
+.ks-lnb__brandtext {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+  }
+.ks-lnb__name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+  }
+.ks-lnb__role {
+    font-size: 11px;
+    color: #999;
+  }
+.ks-lnb__nav {
+    padding: 16px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+.ks-lnb__group {
+    font-size: 11px;
+    color: #777;
+    padding: 8px 8px 4px;
+    letter-spacing: 0.4px;
+  }
+.ks-lnb__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 6px;
+    color: #ccc;
+    text-decoration: none;
+    font-size: 14px;
+  }
+.ks-lnb__item svg.lucide {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+    color: #999;
+  }
+.ks-lnb__item:hover {
+    background: #222;
+    color: #fff;
+  }
+.ks-lnb__item[aria-current="page"] {
+    background: #fff;
+    color: #111;
+    font-weight: 600;
+  }
+.ks-lnb__item[aria-current="page"] svg.lucide {
+    color: #111;
+  }
+.ks-lnb__sub {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-left: 28px;
+    margin-top: 2px;
+  }
+.ks-lnb__subitem {
+    display: flex;
+    align-items: center;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 6px;
+    color: #999;
+    text-decoration: none;
+    font-size: 13px;
+  }
+.ks-lnb__subitem:hover {
+    background: #222;
+    color: #fff;
+  }
+.ks-lnb__foot {
+    margin-top: auto;
+    padding: 16px 20px;
+    border-top: 1px solid #333;
+    font-size: 11px;
+    color: #777;
+    line-height: 1.6;
+  }
+.ks-main {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+.ks-header {
+    height: 64px;
+    flex: 0 0 64px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    background: #fff;
+  }
+.ks-header__title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #111;
+  }
+.ks-header__right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+.ks-header__iconbtn {
+    width: 40px;
+    height: 40px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #555;
+  }
+.ks-header__iconbtn svg.lucide {
+    width: 18px;
+    height: 18px;
+  }
+.ks-header__profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-left: 12px;
+    border-left: 1px solid #eee;
+  }
+.ks-header__avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: #eee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #555;
+  }
+.ks-header__avatar svg.lucide {
+    width: 18px;
+    height: 18px;
+  }
+.ks-header__who {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+  }
+.ks-header__who-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #111;
+  }
+.ks-header__who-role {
+    font-size: 11px;
+    color: #777;
+  }
+</style>
+<style data-uip-repair="true">svg.lucide, svg[data-lucide] { display: inline-block; vertical-align: middle; }
+</style><script src="https://unpkg.com/lucide@1.7.0/dist/umd/lucide.min.js"></script>
+<script>window.addEventListener('DOMContentLoaded',function(){if(window.lucide)lucide.createIcons();});</script>
+</head>
+<body data-ui-shell-variant="main" data-ui-shell-root="" data-ui-shell-surface="admin_pc">
+
+  <aside class="ks-lnb" data-ui-shell="lnb">
+    <div class="ks-lnb__brand">
+      <div class="ks-lnb__logo">LOGO</div>
+      <div class="ks-lnb__brandtext">
+        <span class="ks-lnb__name">가칭은 필레오</span>
+        <span class="ks-lnb__role">관리자</span>
+      </div>
+    </div>
+
+    <nav class="ks-lnb__nav">
+      <div class="ks-lnb__group">운영</div>
+
+      <a class="ks-lnb__item" href="02-%EB%8C%80%EC%8B%9C%EB%B3%B4%EB%93%9C.html" data-ui-nav-key="8618" data-proto-link>
+        <i data-lucide="layout-dashboard"></i>
+        <span>대시보드</span>
+      </a>
+
+      <a aria-current="page" class="ks-lnb__item" href="03-%EC%88%98%EC%97%85%20%EA%B4%80%EB%A6%AC.html" data-ui-nav-key="8619" data-proto-link>
+        <i data-lucide="calendar-days"></i>
+        <span>수업 관리</span>
+      </a>
+      <div class="ks-lnb__sub">
+        <a class="ks-lnb__subitem" href="05-%EC%88%98%EC%97%85%20%EB%93%B1%EB%A1%9D.html" data-ui-nav-key="8660" data-proto-link>수업 등록</a>
+      </div>
+
+      <a class="ks-lnb__item" href="06-%EC%98%88%EC%95%BD%20%EA%B4%80%EB%A6%AC.html" data-ui-nav-key="8620" data-proto-link>
+        <i data-lucide="clipboard-list"></i>
+        <span>예약 관리</span>
+      </a>
+
+      <a class="ks-lnb__item" href="08-%ED%9A%8C%EC%9B%90%20%EA%B4%80%EB%A6%AC.html" data-ui-nav-key="8621" data-proto-link>
+        <i data-lucide="users"></i>
+        <span>회원 관리</span>
+      </a>
+    </nav>
+
+    <div class="ks-lnb__foot">
+      가칭은 필레오 관리자<br>
+      운영 지원 02-0000-0000
+    </div>
+  </aside>
+
+  <div class="ks-main">
+    <header class="ks-header" data-ui-shell="header">
+      <h1 class="ks-header__title" data-ui-shell-title="">수업 상세</h1>
+      <div class="ks-header__right">
+        <button type="button" class="ks-header__iconbtn" aria-label="알림">
+          <i data-lucide="bell"></i>
+        </button>
+        <div class="ks-header__profile">
+          <div class="ks-header__avatar">
+            <i data-lucide="user"></i>
+          </div>
+          <div class="ks-header__who">
+            <span class="ks-header__who-name">정미경</span>
+            <span class="ks-header__who-role">센터 운영자</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main data-ui-shell-slot="content"><div data-ui-page-main=""><!-- 페이지 머리 -->
+  <div class="page-head">
+    <div>
+      <div class="crumb">
+        <span>수업 관리</span>
+        <i data-lucide="chevron-right"></i>
+        <span class="cur">수업 상세</span>
+      </div>
+      <div class="title-row">
+        <h1>수업 상세</h1>
+        <span class="badge badge-active"><span class="badge-dot"></span>모집 중</span>
+      </div>
+      <p class="head-desc">선택한 수업의 기본 정보와 예약된 인원 현황을 확인합니다.</p>
+    </div>
+    <div class="head-actions">
+      <a class="btn btn-secondary" href="03-%EC%88%98%EC%97%85%20%EA%B4%80%EB%A6%AC.html" data-ui-nav-key="8619" data-proto-link>
+        <i data-lucide="arrow-left"></i>
+        뒤로
+      </a>
+      <button type="button" class="btn btn-primary">
+        <i data-lucide="pencil"></i>
+        수정
+      </button>
+    </div>
+  </div>
+
+  <!-- 지표 -->
+  <div class="metric-row">
+    <div class="metric-card">
+      <div class="metric-icon"><i data-lucide="users"></i></div>
+      <div class="metric-body">
+        <div class="metric-label">예약 인원</div>
+        <div class="metric-value">8<span class="unit">명</span></div>
+      </div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-icon"><i data-lucide="user-check"></i></div>
+      <div class="metric-body">
+        <div class="metric-label">잔여 정원</div>
+        <div class="metric-value">4<span class="unit">석</span></div>
+      </div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-icon"><i data-lucide="calendar-days"></i></div>
+      <div class="metric-body">
+        <div class="metric-label">수업 일시</div>
+        <div class="metric-value" style="font-size:18px;">2026.10.08 19:00</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 수업 정보 -->
+  <section class="section">
+    <div class="section-head">
+      <h2>수업 정보</h2>
+      <span class="section-sub">등록된 수업의 기본 정보입니다.</span>
+    </div>
+    <div class="card">
+      <div class="info-grid">
+        <table class="info-table">
+          <tbody>
+            <tr>
+              <th>수업명</th>
+              <td class="val-strong">저녁 코어 필라테스</td>
+            </tr>
+            <tr>
+              <th>날짜</th>
+              <td>2026.10.08</td>
+            </tr>
+            <tr>
+              <th>시간</th>
+              <td>19:00 ~ 19:50</td>
+            </tr>
+            <tr>
+              <th>강사</th>
+              <td>이수민</td>
+            </tr>
+          </tbody>
+        </table>
+        <table class="info-table">
+          <tbody>
+            <tr>
+              <th>정원</th>
+              <td>12명</td>
+            </tr>
+            <tr>
+              <th>예약 인원</th>
+              <td>8명</td>
+            </tr>
+            <tr>
+              <th>잔여 정원</th>
+              <td class="val-strong">4석</td>
+            </tr>
+            <tr>
+              <th>상태</th>
+              <td><span class="badge badge-active"><span class="badge-dot"></span>모집 중</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 예약 현황 -->
+  <section class="section">
+    <div class="section-head">
+      <h2>예약 현황</h2>
+      <span class="section-sub">이 수업에 예약된 회원 목록입니다.</span>
+    </div>
+    <div class="card">
+      <div class="table-toolbar">
+        <div class="table-summary">총 <strong>8</strong>건 중 <strong>1~8</strong>건 표시</div>
+        <a class="btn btn-secondary btn-sm" href="06-%EC%98%88%EC%95%BD%20%EA%B4%80%EB%A6%AC.html" data-ui-nav-key="8620" data-proto-link>
+          <i data-lucide="list"></i>
+          예약 관리에서 보기
+        </a>
+      </div>
+      <table class="data-table">
+        <colgroup>
+          <col style="width: 60px;">
+          <col style="width: 200px;">
+          <col style="width: 200px;">
+          <col style="width: 200px;">
+          <col style="width: 200px;">
+          <col style="width: 140px;">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>번호</th>
+            <th>회원</th>
+            <th>연락처</th>
+            <th>예약 상태</th>
+            <th>예약 시각</th>
+            <th>관리</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-muted">1</td>
+            <td class="col-name">김서연</td>
+            <td class="col-muted">010-2841-7730</td>
+            <td><span class="badge badge-active"><span class="badge-dot"></span>예약</span></td>
+            <td class="col-muted">2026.10.02 14:30</td>
+            <td>
+              <div class="cell-actions">
+                <button type="button" class="icon-btn" aria-label="예약 상세 보기" onclick="location.href='07-%EC%98%88%EC%95%BD%20%EC%83%81%EC%84%B8.html';return false;" data-proto-link><i data-lucide="eye"></i></button>
+                <button type="button" class="icon-btn" aria-label="예약 취소"><i data-lucide="x"></i></button>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-muted">2</td>
+            <td class="col-name">박지훈</td>
+            <td class="col-muted">010-5512-9084</td>
+            <td><span class="badge badge-active"><span class="badge-dot"></span>예약</span></td>
+            <td class="col-muted">2026.10.02 15:12</td>
+            <td>
+              <div class="cell-actions">
+                <button type="button" class="icon-btn" aria-label="예약 상세 보기" onclick="location.href='07-%EC%98%88%EC%95%BD%20%EC%83%81%EC%84%B8.html';return false;" data-proto-link><i data-lucide="eye"></i></button>
+                <button type="button" class="icon-btn" aria-label="예약 취소"><i data-lucide="x"></i></button>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-muted">3</td>
+            <td class="col-name">정미경</td>
+            <td class="col-muted">010-3308-4412</td>
+            <td><span class="badge badge-active"><span class="badge-dot"></span>예약</span></td>
+            <td class="col-muted">2026.10.03 09:40</td>
+            <td>
+              <div class="cell-actions">
+                <button type="button" class="icon-btn" aria-label="예약 상세 보기" onclick="location.href='07-%EC%98%88%EC%95%BD%20%EC%83%81%EC%84%B8.html';return false;" data-proto-link><i data-lucide="eye"></i></button>
+                <button type="button" class="icon-btn" aria-label="예약 취소"><i data-lucide="x"></i></button>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-muted">4</td>
+            <td class="col-name">최유진</td>
+            <td class="col-muted">010-7742-1180</td>
+            <td><span class="badge badge-active"><span class="badge-dot"></span>예약</span></td>
+            <td class="col-muted">2026.10.03 11:05</td>
+            <td>
+              <div class="cell-actions">
+                <button type="button" class="icon-btn" aria-label="예약 상세 보기" onclick="location.href='07-%EC%98%88%EC%95%BD%20%EC%83%81%EC%84%B8.html';return false;" data-proto-link><i data-lucide="eye"></i></button>
+                <button type="button" class="icon-btn" aria-label="예약 취소"><i data-lucide="x"></i></button>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-muted">5</td>
+            <td class="col-name">한소희</td>
+            <td class="col-muted">010-9021-6634</td>
+            <td><span class="badge badge-active"><span class="badge-dot"></span>예약</span></td>
+            <td class="col-muted">2026.10.04 10:22</td>
+            <td>
+              <div class="cell-actions">
+                <button type="button" class="icon-btn" aria-label="예약 상세 보기" onclick="location.href='07-%EC%98%88%EC%95%BD%20%EC%83%81%EC%84%B8.html';return false;" data-proto-link><i data-lucide="eye"></i></button>
+                <button type="button" class="icon-btn" aria-label="예약 취소"><i data-lucide="x"></i></button>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-muted">6</td>
+            <td class="col-name">오세훈</td>
+            <td class="col-muted">010-4417-2290</td>
+            <td><span class="badge badge-active"><span class="badge-dot"></span>예약</span></td>
+            <td class="col-muted">2026.10.04 13:48</td>
+            <td>
+              <div class="cell-actions">
+                <button type="button" class="icon-btn" aria-label="예약 상세 보기" onclick="location.href='07-%EC%98%88%EC%95%BD%20%EC%83%81%EC%84%B8.html';return false;" data-proto-link><i data-lucide="eye"></i></button>
+                <button type="button" class="icon-btn" aria-label="예약 취소"><i data-lucide="x"></i></button>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-muted">7</td>
+            <td class="col-name">윤아름</td>
+            <td class="col-muted">010-6620-3357</td>
+            <td><span class="badge badge-active"><span class="badge-dot"></span>예약</span></td>
+            <td class="col-muted">2026.10.05 08:15</td>
+            <td>
+              <div class="cell-actions">
+                <button type="button" class="icon-btn" aria-label="예약 상세 보기" onclick="location.href='07-%EC%98%88%EC%95%BD%20%EC%83%81%EC%84%B8.html';return false;" data-proto-link><i data-lucide="eye"></i></button>
+                <button type="button" class="icon-btn" aria-label="예약 취소"><i data-lucide="x"></i></button>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-muted">8</td>
+            <td class="col-name">강민서</td>
+            <td class="col-muted">010-1183-7745</td>
+            <td><span class="badge badge-active"><span class="badge-dot"></span>예약</span></td>
+            <td class="col-muted">2026.10.05 16:02</td>
+            <td>
+              <div class="cell-actions">
+                <button type="button" class="icon-btn" aria-label="예약 상세 보기" onclick="location.href='07-%EC%98%88%EC%95%BD%20%EC%83%81%EC%84%B8.html';return false;" data-proto-link><i data-lucide="eye"></i></button>
+                <button type="button" class="icon-btn" aria-label="예약 취소"><i data-lucide="x"></i></button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 안내 -->
+  <div class="notice">
+    <i data-lucide="info"></i>
+    <div>
+      <strong>잔여 정원이 0석이 되면</strong> 수업 상태가 자동으로 마감으로 표시되며, 회원 화면에서 예약이 제한됩니다. 예약 취소 시 잔여 정원과 회원 잔여 횟수가 함께 복구됩니다.
+    </div>
+  </div>
+
+  <!-- 하단 버튼 -->
+  <div class="foot-actions">
+    <a class="btn btn-secondary" href="03-%EC%88%98%EC%97%85%20%EA%B4%80%EB%A6%AC.html" data-ui-nav-key="8619" data-proto-link>
+      <i data-lucide="list"></i>
+      수업 관리
+    </a>
+    <div class="right">
+      <button type="button" class="btn btn-secondary">
+        <i data-lucide="trash-2"></i>
+        삭제
+      </button>
+      <button type="button" class="btn btn-primary">
+        <i data-lucide="pencil"></i>
+        수정
+      </button>
+    </div>
+  </div></div></main>
+
+    <footer class="foot">
+      <div>
+        <div class="foot__brand">가칭은 필레오</div>
+        <div class="foot__info">서울시 강남구 테헤란로 00 · 대표 02-0000-0000 · 사업자등록번호 000-00-00000</div>
+      </div>
+      <div class="foot__copy">© 2026 가칭은 필레오. All rights reserved.</div>
+    </footer>
+  </div>
+
+
+
+</body></html>

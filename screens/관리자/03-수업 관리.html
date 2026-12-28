@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>수업 관리</title>
+
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%;
+    max-width: 1920px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    color: #333;
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  main {
+    width: 100%;
+    padding: 24px 24px 32px 24px;
+  }
+
+  /* ---------- 페이지 머리 ---------- */
+  .page-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #eee;
+  }
+  .page-head .titles { min-width: 0; }
+  .page-head h1 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #111;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+  .page-head p {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #777;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 48px;
+    padding: 0 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    border: 1px solid transparent;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+  .btn svg.lucide { width: 16px; height: 16px; stroke-width: 2; }
+  .btn-primary { background: #111; color: #fff; border-color: #111; }
+  .btn-primary:hover { background: #333; border-color: #333; }
+  .btn-ghost { background: #fff; color: #333; border-color: #ccc; }
+  .btn-ghost:hover { background: #f5f5f5; }
+
+  /* ---------- 필터 카드 ---------- */
+  .filter-card {
+    margin-top: 20px;
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    padding: 8px 20px;
+  }
+  .filter-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+  }
+  .filter-row:last-child { border-bottom: none; }
+  .filter-row > .label {
+    flex: 0 0 88px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #555;
+  }
+  .filter-row > .controls {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  .field {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+  .field input,
+  .field select {
+    height: 48px;
+    padding: 0 16px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+    color: #333;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    min-width: 0;
+  }
+  .field input::placeholder { color: #999; }
+  .field input:focus,
+  .field select:focus { border-color: #111; }
+
+  .field select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    padding-right: 40px;
+    cursor: pointer;
+  }
+  .field .chevron {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    color: #777;
+  }
+  .field .chevron svg.lucide { width: 14px; height: 14px; stroke-width: 2; }
+
+  .field-date { width: 200px; }
+  .field-date input { width: 100%; }
+  .field-select { width: 200px; }
+  .field-select select { width: 100%; }
+
+  .tilde { color: #999; font-size: 14px; }
+
+  .chip-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid #ccc;
+    background: #fff;
+    color: #333;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .chip .count { color: #999; font-weight: 600; }
+  .chip.is-active {
+    background: #111;
+    border-color: #111;
+    color: #fff;
+  }
+  .chip.is-active .count { color: #ccc; }
+
+  .filter-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 12px 0 4px 0;
+  }
+  .filter-actions .btn { height: 44px; padding: 0 22px; }
+
+  /* ---------- 표 상단 요약 ---------- */
+  .table-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+  }
+  .table-head .summary {
+    font-size: 13px;
+    color: #777;
+  }
+  .table-head .summary strong { color: #111; font-weight: 700; }
+  .table-head .sort {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .table-head .sort .field-select { width: 180px; }
+  .table-head .sort .field-select select { height: 40px; font-size: 13px; }
+  .table-head .sort .field .chevron { right: 12px; }
+
+  /* ---------- 데이터 표 ---------- */
+  .table-wrap {
+    border: 1px solid #eee;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  thead th {
+    background: #f5f5f5;
+    border-top: 2px solid #111;
+    border-bottom: 1px solid #eee;
+    padding: 14px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #333;
+    text-align: center;
+    white-space: nowrap;
+  }
+  tbody td {
+    padding: 0 12px;
+    height: 56px;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+    color: #333;
+    text-align: center;
+    vertical-align: middle;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: #fafafa; }
+
+  td.col-name { text-align: left; font-weight: 600; color: #111; }
+  td.col-name a {
+    color: #111;
+    text-decoration: none;
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+  td.col-name a:hover { text-decoration: underline; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 26px;
+    padding: 0 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .badge-on { background: #111; color: #fff; }
+  .badge-off { background: #eee; color: #777; }
+
+  .capacity {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+  .capacity .now { color: #111; font-weight: 700; }
+  .capacity .sep { color: #ccc; }
+  .capacity .max { color: #777; }
+
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    background: #fff;
+    color: #333;
+    cursor: pointer;
+    text-decoration: none;
+    vertical-align: middle;
+  }
+  .icon-btn:hover { background: #f5f5f5; border-color: #999; }
+  .icon-btn svg.lucide { width: 16px; height: 16px; stroke-width: 2; }
+  .icon-btn + .icon-btn { margin-left: 6px; }
+
+  /* ---------- 페이지네이션 ---------- */
+  .pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 20px;
+  }
+  .page-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    background: #fff;
+    color: #333;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .page-btn:hover { background: #f5f5f5; }
+  .page-btn.is-current {
+    background: #111;
+    border-color: #111;
+    color: #fff;
+  }
+  .page-btn svg.lucide { width: 14px; height: 14px; stroke-width: 2; }
+  .page-btn.is-disabled { color: #ccc; border-color: #eee; cursor: default; }
+  .page-btn.is-disabled:hover { background: #fff; }
+
+  /* ---------- 하단 안내 ---------- */
+  .foot-note {
+    margin-top: 24px;
+    padding: 16px 20px;
+    background: #f5f5f5;
+    border-radius: 10px;
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .foot-note .ico {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    color: #555;
+  }
+  .foot-note .ico svg.lucide { width: 18px; height: 18px; stroke-width: 2; }
+  .foot-note .txt { text-align: left; }
+  .foot-note .txt strong { display: block; font-size: 13px; color: #111; font-weight: 700; margin-bottom: 2px; }
+  .foot-note .txt span { font-size: 13px; color: #777; }
+
+  /* ---------- 반응형 ---------- */
+  @media (max-width: 1200px) {
+    .filter-row { flex-direction: column; align-items: stretch; gap: 8px; }
+    .filter-row > .label { flex: 0 0 auto; }
+    .field-date, .field-select { width: 100%; }
+    .field-date input, .field-select select { width: 100%; }
+  }
+</style><style data-ui-page-fit="">[data-ui-page-main]{width:100%;min-width:0;box-sizing:border-box}[data-ui-page-main]>*{max-width:100%;box-sizing:border-box}</style><style data-ui-shell-style="">
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+    width: 100%;
+    max-width: 1920px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    margin: 0;
+    padding: 0;
+  }
+body {
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #fff;
+    color: #333;
+    font-size: 14px;
+    line-height: 1.5;
+    display: flex;
+    min-height: 100vh;
+  }
+/* ===== 공통 셸 (ks-) ===== */
+  .ks-lnb {
+    width: 240px;
+    flex: 0 0 240px;
+    background: #111;
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+  }
+.ks-lnb__brand {
+    height: 64px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 20px;
+    border-bottom: 1px solid #333;
+  }
+.ks-lnb__logo {
+    width: 32px;
+    height: 32px;
+    border: 1px solid #777;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: #ccc;
+    letter-spacing: 0.5px;
+    flex: 0 0 32px;
+  }
+.ks-lnb__brandtext {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+  }
+.ks-lnb__name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+  }
+.ks-lnb__role {
+    font-size: 11px;
+    color: #999;
+  }
+.ks-lnb__nav {
+    padding: 16px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+.ks-lnb__group {
+    font-size: 11px;
+    color: #777;
+    padding: 8px 8px 4px;
+    letter-spacing: 0.4px;
+  }
+.ks-lnb__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 6px;
+    color: #ccc;
+    text-decoration: none;
+    font-size: 14px;
+  }
+.ks-lnb__item svg.lucide {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+    color: #999;
+  }
+.ks-lnb__item:hover {
+    background: #222;
+    color: #fff;
+  }
+.ks-lnb__item[aria-current="page"] {
+    background: #fff;
+    color: #111;
+    font-weight: 600;
+  }
+.ks-lnb__item[aria-current="page"] svg.lucide {
+    color: #111;
+  }
+.ks-lnb__sub {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-left: 28px;
+    margin-top: 2px;
+  }
+.ks-lnb__subitem {
+    display: flex;
+    align-items: center;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 6px;
+    color: #999;
+    text-decoration: none;
+    font-size: 13px;
+  }
+.ks-lnb__subitem:hover {
+    background: #222;
+    color: #fff;
+  }
+.ks-lnb__foot {
+    margin-top: auto;
+    padding: 16px 20px;
+    border-top: 1px solid #333;
+    font-size: 11px;
+    color: #777;
+    line-height: 1.6;
+  }
+.ks-main {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+.ks-header {
+    height: 64px;
+    flex: 0 0 64px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    background: #fff;
+  }
+.ks-header__title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #111;
+  }
+.ks-header__right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+.ks-header__iconbtn {
+    width: 40px;
+    height: 40px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #555;
+  }
+.ks-header__iconbtn svg.lucide {
+    width: 18px;
+    height: 18px;
+  }
+.ks-header__profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-left: 12px;
+    border-left: 1px solid #eee;
+  }
+.ks-header__avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: #eee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #555;
+  }
+.ks-header__avatar svg.lucide {
+    width: 18px;
+    height: 18px;
+  }
+.ks-header__who {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+  }
+.ks-header__who-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #111;
+  }
+.ks-header__who-role {
+    font-size: 11px;
+    color: #777;
+  }
+</style>
+<style data-uip-repair="true">svg.lucide, svg[data-lucide] { display: inline-block; vertical-align: middle; }
+</style><script src="https://unpkg.com/lucide@1.7.0/dist/umd/lucide.min.js"></script>
+<script>window.addEventListener('DOMContentLoaded',function(){if(window.lucide)lucide.createIcons();});</script>
+</head>
+<body data-ui-shell-variant="main" data-ui-shell-root="" data-ui-shell-surface="admin_pc">
+
+  <aside class="ks-lnb" data-ui-shell="lnb">
+    <div class="ks-lnb__brand">
+      <div class="ks-lnb__logo">LOGO</div>
+      <div class="ks-lnb__brandtext">
+        <span class="ks-lnb__name">가칭은 필레오</span>
+        <span class="ks-lnb__role">관리자</span>
+      </div>
+    </div>
+
+    <nav class="ks-lnb__nav">
+      <div class="ks-lnb__group">운영</div>
+
+      <a class="ks-lnb__item" href="02-%EB%8C%80%EC%8B%9C%EB%B3%B4%EB%93%9C.html" data-ui-nav-key="8618" data-proto-link>
+        <i data-lucide="layout-dashboard"></i>
+        <span>대시보드</span>
+      </a>
+
+      <a aria-current="page" class="ks-lnb__item" href="#" data-ui-nav-key="8619">
+        <i data-lucide="calendar-days"></i>
+        <span>수업 관리</span>
+      </a>
+      <div class="ks-lnb__sub">
+        <a class="ks-lnb__subitem" href="05-%EC%88%98%EC%97%85%20%EB%93%B1%EB%A1%9D.html" data-ui-nav-key="8660" data-proto-link>수업 등록</a>
+      </div>
+
+      <a class="ks-lnb__item" href="06-%EC%98%88%EC%95%BD%20%EA%B4%80%EB%A6%AC.html" data-ui-nav-key="8620" data-proto-link>
+        <i data-lucide="clipboard-list"></i>
+        <span>예약 관리</span>
+      </a>
+
+      <a class="ks-lnb__item" href="08-%ED%9A%8C%EC%9B%90%20%EA%B4%80%EB%A6%AC.html" data-ui-nav-key="8621" data-proto-link>
+        <i data-lucide="users"></i>
+        <span>회원 관리</span>
+      </a>
+    </nav>
+
+    <div class="ks-lnb__foot">
+      가칭은 필레오 관리자<br>
+      운영 지원 02-0000-0000
+    </div>
+  </aside>
+
+  <div class="ks-main">
+    <header class="ks-header" data-ui-shell="header">
+      <h1 class="ks-header__title" data-ui-shell-title="">수업 관리</h1>
+      <div class="ks-header__right">
+        <button type="button" class="ks-header__iconbtn" aria-label="알림">
+          <i data-lucide="bell"></i>
+        </button>
+        <div class="ks-header__profile">
+          <div class="ks-header__avatar">
+            <i data-lucide="user"></i>
+          </div>
+          <div class="ks-header__who">
+            <span class="ks-header__who-name">정미경</span>
+            <span class="ks-header__who-role">센터 운영자</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main data-ui-shell-slot="content"><div data-ui-page-main=""><!-- 페이지 머리 -->
+  <div class="page-head">
+    <div class="titles">
+      <h1>수업 관리</h1>
+      <p>등록된 수업을 날짜·강사·상태 기준으로 조회하고 등록·수정합니다.</p>
+    </div>
+    <a class="btn btn-primary" href="05-%EC%88%98%EC%97%85%20%EB%93%B1%EB%A1%9D.html" data-ui-nav-key="8660" data-proto-link>
+      <i data-lucide="plus"></i>
+      수업 등록
+    </a>
+  </div>
+
+  <!-- 필터 -->
+  <section class="filter-card" aria-label="수업 검색 조건">
+    <div class="filter-row">
+      <div class="label">수업일</div>
+      <div class="controls">
+        <div class="field field-date">
+          <input type="text" placeholder="시작일 (YYYY.MM.DD)" aria-label="시작일">
+        </div>
+        <span class="tilde">~</span>
+        <div class="field field-date">
+          <input type="text" placeholder="종료일 (YYYY.MM.DD)" aria-label="종료일">
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-row">
+      <div class="label">강사</div>
+      <div class="controls">
+        <div class="field field-select">
+          <select aria-label="강사 선택">
+            <option>전체 강사</option>
+            <option>이수민</option>
+            <option>박지훈</option>
+            <option>정미경</option>
+            <option>한지원</option>
+          </select>
+          <span class="chevron"><i data-lucide="chevron-down"></i></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-row">
+      <div class="label">상태</div>
+      <div class="controls">
+        <div class="chip-group">
+          <button type="button" class="chip is-active">전체 <span class="count">24</span></button>
+          <button type="button" class="chip">모집 중 <span class="count">16</span></button>
+          <button type="button" class="chip">마감 <span class="count">5</span></button>
+          <button type="button" class="chip">휴강 <span class="count">3</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-actions">
+      <button type="button" class="btn btn-ghost">초기화</button>
+      <button type="button" class="btn btn-primary">조회</button>
+    </div>
+  </section>
+
+  <!-- 표 상단 요약 + 정렬 -->
+  <div class="table-head">
+    <div class="summary">총 <strong>24</strong>건 중 <strong>1~10</strong>건 표시</div>
+    <div class="sort">
+      <div class="field field-select">
+        <select aria-label="정렬 기준">
+          <option>수업일시순</option>
+          <option>등록순</option>
+        </select>
+        <span class="chevron"><i data-lucide="chevron-down"></i></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 수업 표 -->
+  <div class="table-wrap">
+    <table>
+      <colgroup>
+        <col style="width: 22%;">
+        <col style="width: 13%;">
+        <col style="width: 10%;">
+        <col style="width: 11%;">
+        <col style="width: 12%;">
+        <col style="width: 12%;">
+        <col style="width: 12%;">
+        <col style="width: 8%;">
+      </colgroup>
+      <thead>
+        <tr>
+          <th>수업명</th>
+          <th>날짜</th>
+          <th>시간</th>
+          <th>강사</th>
+          <th>정원</th>
+          <th>예약 현황</th>
+          <th>상태</th>
+          <th>관리</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="col-name"><a href="04-%EC%88%98%EC%97%85%20%EC%83%81%EC%84%B8%20%28%EC%88%98%EC%97%85%20%EA%B4%80%EB%A6%AC%29.html" data-ui-nav-key="8658" data-proto-link>아침 코어 필라테스</a></td>
+          <td>2026.10.05</td>
+          <td>07:00</td>
+          <td>이수민</td>
+          <td>12</td>
+          <td><span class="capacity"><span class="now">9</span><span class="sep">/</span><span class="max">12</span></span></td>
+          <td><span class="badge badge-on">모집 중</span></td>
+          <td>
+            <a class="icon-btn" href="04-%EC%88%98%EC%97%85%20%EC%83%81%EC%84%B8%20%28%EC%88%98%EC%97%85%20%EA%B4%80%EB%A6%AC%29.html" aria-label="수업 상세" data-ui-nav-key="8658" data-proto-link><i data-lucide="eye"></i></a>
+            <a class="icon-btn" href="04-%EC%88%98%EC%97%85%20%EC%83%81%EC%84%B8%20%28%EC%88%98%EC%97%85%20%EA%B4%80%EB%A6%AC%29.html" aria-label="수업 수정" data-proto-link><i data-lucide="pencil"></i></a>
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name"><a href="04-%EC%88%98%EC%97%85%20%EC%83%81%EC%84%B8%20%28%EC%88%98%EC%97%85%20%EA%B4%80%EB%A6%AC%29.html" data-ui-nav-key="8658" data-proto-link>리포머 중급</a></td>
+          <td>2026.10.05</td>
+          <td>10:30</td>
+          <td>박지훈</td>
+          <td>8</td>
+          <td><span class="capacity"><span class="now">8</span><span class="sep">/</span><span class="max">8</span></span></td>
+          <td><span class="badge badge-off">마감</span></td>
+          <td>
+            <a class="icon-btn" href="04-%EC%88%98%EC%97%85%20%EC%83%81%EC%84%B8%20%28%EC%88%98%EC%97%85%20%EA%B4%80%EB%A6%AC%29.html" aria-label="수업 상세" data-ui-nav-key="8658" data-proto-link><i data-lucide="eye"></i></a>
+            <a class="icon-btn" href="04-%EC%88%98%EC%97%85%20%EC%83%81%EC%84%B8%20%28%EC%88%98%EC%97%85%20%EA%B4%80%EB%A6%AC%29.html" aria-label="수업 수정" data-proto-link><i data-lucide="pencil"></i></a>
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name"><a href="04-%EC%88%98%EC%97%85%20%EC%83%81%EC%84%B8%20%28%EC%88%98%EC%97%85%20%EA%B4%80%EB%A6%AC%29.html" data-ui-nav-key="8658" data-proto-link>저녁 스트레칭</a></td>
+          <td>2026.10.05</td>
+          <td>19:00</td>
+          <td>정미경</td>
+          <td>10</td>
+          <td><span class="capacity"><span class="now">4</span><span class="sep">/</span><span class="max">10</span></span></td>
+          <td><span class="badge badge-on">모집 중</span></td>
+          <td>
+            <a class="icon-btn" href="04-%EC%88%98%EC%97%85%20%EC%83%81%EC%84%B8%20%28%EC%88%98%EC%97%85%20%EA%B4%80%EB%A6%AC%29.html" aria-label="수업 상세" data-ui-nav-key="8658" data-proto-link><i data-lucide="eye"></i></a>
+            <a class="icon-btn" href="04-%EC%88%98%EC%97%85%20%EC%83%81%EC%84%B8%20%28%EC%88%98%EC%97%85%20%EA%B4%80%EB%A6%AC%29.html" aria-label="수업 수정" data-proto-link><i data-lucide="pencil"></i></a>
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name"><a href="04-%EC%88%98%EC%97%85%20%EC%83%81%EC%84%B8%20%28%EC%88%98%EC%97%85%20%EA%B4%80%EB%A6%AC%29.html" data-ui-nav-key="8658" data-proto-link>아침 코어 필라테스</a></td>
+          <td>2026.10.06</td>
+          <td>07:00</td>
+          <td>이수민</td>
+          <td>12</td>
+          <td><span class="capacity"><span class="now">11</span><span class="sep">/</span><span class="max">12</span></span></td>
+          <td><span class="badge badge-on">모집 중</span></td>
+          <td>
+            <a class="icon-btn" href="04-%EC%88%98%EC%97%85%20%EC%83%81%EC%84%B8%20%28%EC%88%98%EC%97%85%20%EA%B4%80%EB%A6%AC%29.html" aria-label="수업 상세" data-ui-nav-key="8658" data-proto-link><i data-lucide="eye"></i></a>
+            <a class="icon-btn" href="04-%EC%88%98%EC%97%85%20%EC%83%81%EC%84%B8%20%28%EC%88%98%EC%97%85%20%EA%B4%80%EB%A6%AC%29.html" aria-label="수업 수정" data-proto-link><i data-lucide="pencil"></i></a>
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name"><a href="04-%EC%88%98%EC%97%85%20%EC%83%81%EC%84%B8%20%28%EC%88%98%EC%97%85%20%EA%B4%80%EB%A6%AC%29.html" data-ui-nav-key="8658" data-proto-link>바레 토닝</a></td>
+          <td>2026.10.06</td>
+          <td>11:00</td>
+          <td>한지원</td>
+          <td>10</td>
+          <td><span class="capacity"><span class="now">6</span><span class="sep">/</span><span class="max">10</span></span></td>
+          <td><span class="badge badge-on">모집 중</span></td>
+          <td>
+            <a class="icon-btn" href="04-%EC%88%98%EC%97%85%20%EC%83%81%EC%84%B8%20%28%EC%88%98%EC%97%85%20%EA%B4%80%EB%A6%AC%29.html" aria-label="수업 상세" data-ui-nav-key="8658" data-proto-link><i data-lucide="eye"></i></a>
+            <a class="icon-btn" href="04-%EC%88%98%EC%97%85%20%EC%83%81%EC%84%B8%20%28%EC%88%98%EC%97%85%20%EA%B4%80%EB%A6%AC%29.html" aria-label="수업 수정" data-proto-link><i data-lucide="pencil"></i></a>
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name"><a href="04-%EC%88%98%EC%97%85%20%EC%83%81%EC%84%B8%20%28%EC%88%98%EC%97%85%20%EA%B4%80%EB%A6%AC%29.html" data-ui-nav-key="8658" data-proto-link>리포머 입문</a></td>
+          <td>2026.10.06</td>
+          <td>14:00</td>
+          <td>박지훈</td>
+          <td>8</td>
+          <td><span class="capacity"><span class="now">3</span><span class="sep">/</span><span class="max">8</span></span></td>
+          <td><span class="badge badge-on">모집 중</span></td>
+          <td>
+            <a class="icon-btn" href="04-%EC%88%98%EC%97%85%20%EC%83%81%EC%84%B8%20%28%EC%88%98%EC%97%85%20%EA%B4%80%EB%A6%AC%29.html" aria-label="수업 상세" data-ui-nav-key="8658" data-proto-link><i data-lucide="eye"></i></a>
+            <a class="icon-btn" href="04-%EC%88%98%EC%97%85%20%EC%83%81%EC%84%B8%20%28%EC%88%98%EC%97%85%20%EA%B4%80%EB%A6%AC%29.html" aria-label="수업 수정" data-proto-link><i data-lucide="pencil"></i></a>
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name"><a href="04-%EC%88%98%EC%97%85%20%EC%83%81%EC%84%B8%20%28%EC%88%98%EC%97%85%20%EA%B4%80%EB%A6%AC%29.html" data-ui-nav-key="8658" data-proto-link>저녁 스트레칭</a></td>
+          <td>2026.10.06</td>
+          <td>19:00</td>
+          <td>정미경</td>
+          <td>10</td>
+          <td><span class="capacity"><span class="now">10</span><span class="sep">/</span><span class="max">10</span></span></td>
+          <td><span class="badge badge-off">마감</span></td>
+          <td>
+            <a class="icon-btn" href="04-%EC%88%98%EC%97%85%20%EC%83%81%EC%84%B8%20%28%EC%88%98%EC%97%85%20%EA%B4%80%EB%A6%AC%29.html" aria-label="수업 상세" data-ui-nav-key="8658" data-proto-link><i data-lucide="eye"></i></a>
+            <a class="icon-btn" href="04-%EC%88%98%EC%97%85%20%EC%83%81%EC%84%B8%20%28%EC%88%98%EC%97%85%20%EA%B4%80%EB%A6%AC%29.html" aria-label="수업 수정" data-proto-link><i data-lucide="pencil"></i></a>
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name"><a href="04-%EC%88%98%EC%97%85%20%EC%83%81%EC%84%B8%20%28%EC%88%98%EC%97%85%20%EA%B4%80%EB%A6%AC%29.html" data-ui-nav-key="8658" data-proto-link>아침 코어 필라테스</a></td>
+          <td>2026.10.07</td>
+          <td>07:00</td>
+          <td>이수민</td>
+          <td>12</td>
+          <td><span class="capacity"><span class="now">7</span><span class="sep">/</span><span class="max">12</span></span></td>
+          <td><span class="badge badge-on">모집 중</span></td>
+          <td>
+            <a class="icon-btn" href="04-%EC%88%98%EC%97%85%20%EC%83%81%EC%84%B8%20%28%EC%88%98%EC%97%85%20%EA%B4%80%EB%A6%AC%29.html" aria-label="수업 상세" data-ui-nav-key="8658" data-proto-link><i data-lucide="eye"></i></a>
+            <a class="icon-btn" href="04-%EC%88%98%EC%97%85%20%EC%83%81%EC%84%B8%20%28%EC%88%98%EC%97%85%20%EA%B4%80%EB%A6%AC%29.html" aria-label="수업 수정" data-proto-link><i data-lucide="pencil"></i></a>
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name"><a href="04-%EC%88%98%EC%97%85%20%EC%83%81%EC%84%B8%20%28%EC%88%98%EC%97%85%20%EA%B4%80%EB%A6%AC%29.html" data-ui-nav-key="8658" data-proto-link>바레 토닝</a></td>
+          <td>2026.10.07</td>
+          <td>11:00</td>
+          <td>한지원</td>
+          <td>10</td>
+          <td><span class="capacity"><span class="now">0</span><span class="sep">/</span><span class="max">10</span></span></td>
+          <td><span class="badge badge-off">휴강</span></td>
+          <td>
+            <a class="icon-btn" href="04-%EC%88%98%EC%97%85%20%EC%83%81%EC%84%B8%20%28%EC%88%98%EC%97%85%20%EA%B4%80%EB%A6%AC%29.html" aria-label="수업 상세" data-ui-nav-key="8658" data-proto-link><i data-lucide="eye"></i></a>
+            <a class="icon-btn" href="04-%EC%88%98%EC%97%85%20%EC%83%81%EC%84%B8%20%28%EC%88%98%EC%97%85%20%EA%B4%80%EB%A6%AC%29.html" aria-label="수업 수정" data-proto-link><i data-lucide="pencil"></i></a>
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name"><a href="04-%EC%88%98%EC%97%85%20%EC%83%81%EC%84%B8%20%28%EC%88%98%EC%97%85%20%EA%B4%80%EB%A6%AC%29.html" data-ui-nav-key="8658" data-proto-link>리포머 중급</a></td>
+          <td>2026.10.07</td>
+          <td>14:00</td>
+          <td>박지훈</td>
+          <td>8</td>
+          <td><span class="capacity"><span class="now">5</span><span class="sep">/</span><span class="max">8</span></span></td>
+          <td><span class="badge badge-on">모집 중</span></td>
+          <td>
+            <a class="icon-btn" href="04-%EC%88%98%EC%97%85%20%EC%83%81%EC%84%B8%20%28%EC%88%98%EC%97%85%20%EA%B4%80%EB%A6%AC%29.html" aria-label="수업 상세" data-ui-nav-key="8658" data-proto-link><i data-lucide="eye"></i></a>
+            <a class="icon-btn" href="04-%EC%88%98%EC%97%85%20%EC%83%81%EC%84%B8%20%28%EC%88%98%EC%97%85%20%EA%B4%80%EB%A6%AC%29.html" aria-label="수업 수정" data-proto-link><i data-lucide="pencil"></i></a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 페이지네이션 -->
+  <nav class="pagination" aria-label="페이지 이동">
+    <a class="page-btn is-disabled" href="#" aria-label="처음 페이지"><i data-lucide="chevrons-left"></i></a>
+    <a class="page-btn is-disabled" href="#" aria-label="이전 페이지"><i data-lucide="chevron-left"></i></a>
+    <a class="page-btn is-current" href="#" aria-current="page">1</a>
+    <a class="page-btn" href="#">2</a>
+    <a class="page-btn" href="#">3</a>
+    <a class="page-btn" href="#" aria-label="다음 페이지"><i data-lucide="chevron-right"></i></a>
+    <a class="page-btn" href="#" aria-label="마지막 페이지"><i data-lucide="chevrons-right"></i></a>
+  </nav>
+
+  <!-- 하단 안내 -->
+  <div class="foot-note">
+    <div class="ico"><i data-lucide="info"></i></div>
+    <div class="txt">
+      <strong>수업 등록 안내</strong>
+      <span>같은 시간·강사에 중복되는 수업은 등록할 수 없습니다. 정원이 0명인 수업은 저장되지 않습니다.</span>
+    </div>
+  </div></div></main>
+
+    <footer class="foot">
+      <div>
+        <div class="foot__brand">가칭은 필레오</div>
+        <div class="foot__info">서울시 강남구 테헤란로 00 · 대표 02-0000-0000 · 사업자등록번호 000-00-00000</div>
+      </div>
+      <div class="foot__copy">© 2026 가칭은 필레오. All rights reserved.</div>
+    </footer>
+  </div>
+
+
+
+</body></html>

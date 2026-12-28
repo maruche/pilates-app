@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ko"><head><style data-uip-mobile-base="">/* MOBILE_BASE_CSS_START */
+:where(*, *::before, *::after){box-sizing:border-box}
+:where(img, video){max-width:100%}
+:where(input:not([type=checkbox],[type=radio],[type=range],[type=hidden],[type=submit],[type=button],[type=reset],[type=image],[type=color]), select, textarea){display:block;width:100%;min-width:0;max-width:100%}
+:where(:is([class~="row"], [class*="-row"], [class*="row-"], [class*="inline"], [class*="search"], [class*="input-group"], [class*="input-wrap"], [class*="field-wrap"]) > :is(input:not([type=checkbox],[type=radio],[type=range],[type=hidden],[type=submit],[type=button],[type=reset],[type=image],[type=color]), select)){flex:1 1 0%;min-width:0}
+:where(:has(> input + button, > button + input, > input + select, > select + input) > :is(input:not([type=checkbox],[type=radio],[type=range],[type=hidden],[type=submit],[type=button],[type=reset],[type=image],[type=color]), select)){flex:1 1 0%;min-width:0}
+:where(:is(form, section, main, [class~="form"], [class*="form-"], [class*="-form"]):not([class*="search"], [role="search"], :has(> input:first-child + button:last-child, > button:first-child + input:last-child, > select:first-child + button:last-child)) > button:not([class*="icon"], [class*="close"], [class*="back"], [class*="chip"], [class*="tab"])){width:100%}
+:where(button:is([class*="select-row"], [class*="select-btn"], [class*="select-box"], [class*="selectbox"], [class*="select-field"], [class*="picker"], [class*="dropdown-toggle"], [class~="row"], [class*="-row"])){width:100%}
+/* MOBILE_BASE_CSS_END */</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>내 예약</title>
+
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  body {
+    width: 100%;
+    max-width: 360px;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    color: #333;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  main {
+    display: block;
+    width: 100%;
+    padding: 0 16px 32px;
+  }
+
+  /* 페이지 머리 */
+  .page-head {
+    padding: 20px 0 16px;
+    border-bottom: 1px solid #eee;
+  }
+  .page-head h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #111;
+    letter-spacing: -0.02em;
+  }
+  .page-head p {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #777;
+  }
+
+  /* 잔여 횟수 요약 */
+  .summary {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: #f5f5f5;
+    border-radius: 12px;
+  }
+  .summary-label {
+    font-size: 12px;
+    color: #777;
+  }
+  .summary-value {
+    margin-top: 4px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #111;
+    letter-spacing: -0.02em;
+  }
+  .summary-value span {
+    font-size: 13px;
+    font-weight: 500;
+    color: #555;
+    margin-left: 2px;
+  }
+  .summary-link {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 36px;
+    padding: 0 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+    color: #333;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .summary-link svg.lucide {
+    width: 14px;
+    height: 14px;
+    color: #777;
+  }
+
+  /* 탭·정렬 */
+  .filter-row {
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .tabs {
+    display: flex;
+    gap: 6px;
+  }
+  .tab {
+    height: 32px;
+    padding: 0 14px;
+    border: 1px solid #ccc;
+    border-radius: 16px;
+    background: #fff;
+    color: #555;
+    font-size: 13px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+  }
+  .tab.is-active {
+    background: #111;
+    border-color: #111;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .sort-wrap {
+    position: relative;
+    flex: none;
+  }
+  .sort-select {
+    appearance: none;
+    -webkit-appearance: none;
+    height: 32px;
+    padding: 0 30px 0 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+    color: #333;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .sort-wrap svg.lucide {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 13px;
+    height: 13px;
+    color: #777;
+    pointer-events: none;
+  }
+
+  .count-row {
+    margin-top: 12px;
+    font-size: 12px;
+    color: #777;
+  }
+
+  /* 예약 목록 */
+  .list {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .res-card {
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 14px;
+    background: #fff;
+  }
+  .res-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .res-title {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    color: #111;
+    text-decoration: none;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+  }
+  .res-title:active { color: #555; }
+
+  .badge {
+    flex: none;
+    height: 22px;
+    padding: 0 8px;
+    border-radius: 11px;
+    font-size: 11px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+  .badge-reserved {
+    background: #111;
+    color: #fff;
+  }
+  .badge-canceled {
+    background: #eee;
+    color: #777;
+  }
+
+  .res-meta {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .meta-row {
+    display: grid;
+    grid-template-columns: 16px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #555;
+  }
+  .meta-row svg.lucide {
+    width: 14px;
+    height: 14px;
+    color: #999;
+  }
+
+  .res-foot {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .res-booked {
+    font-size: 12px;
+    color: #999;
+  }
+  .btn-cancel {
+    flex: none;
+    height: 36px;
+    padding: 0 14px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+    color: #333;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+  }
+  .btn-cancel svg.lucide {
+    width: 14px;
+    height: 14px;
+    color: #777;
+  }
+
+  /* 더 보기 */
+  .more-wrap {
+    margin-top: 18px;
+  }
+  .btn-more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    height: 48px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background: #fff;
+    color: #333;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-more svg.lucide {
+    width: 16px;
+    height: 16px;
+    color: #777;
+  }
+</style><style data-ui-page-fit="">[data-ui-page-main]{width:100%;min-width:0;box-sizing:border-box}[data-ui-page-main]>*{max-width:100%;box-sizing:border-box}</style><style data-ui-shell-style="">
+/* MOBILE_BASE_CSS_START */
+:where(*, *::before, *::after){box-sizing:border-box}
+/* MOBILE_BASE_CSS_END */
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+    height: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+body {
+    width: 100%;
+    max-width: 360px;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    color: #333;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+/* ===== 공통 셸 (ks-) ===== */
+  .ks-appbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    height: 56px;
+    padding: 0 16px;
+    background: #fff;
+    border-bottom: 1px solid #eee;
+  }
+.ks-appbar__brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #111;
+    letter-spacing: -0.02em;
+  }
+.ks-appbar__mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: #111;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+  }
+.ks-appbar-sub {
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    align-items: center;
+    height: 56px;
+    padding: 0 16px;
+    background: #fff;
+    border-bottom: 1px solid #eee;
+  }
+.ks-appbar-sub[hidden] { display: none; }
+.ks-appbar-sub__title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #111;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+.ks-tabbar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    height: 56px;
+    max-width: 360px;
+    margin: 0 auto;
+    background: #fff;
+    border-top: 1px solid #eee;
+  }
+.ks-tabbar__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    text-decoration: none;
+    color: #999;
+    font-size: 11px;
+    font-weight: 500;
+  }
+.ks-tabbar__item svg.lucide {
+    width: 20px;
+    height: 20px;
+    stroke-width: 1.8;
+  }
+.ks-tabbar__item[aria-current="page"] {
+    color: #111;
+    font-weight: 700;
+  }
+</style>
+<style data-uip-repair="true">svg.lucide, svg[data-lucide] { display: inline-block; vertical-align: middle; }
+</style><script src="https://unpkg.com/lucide@1.7.0/dist/umd/lucide.min.js"></script>
+<script>window.addEventListener('DOMContentLoaded',function(){if(window.lucide)lucide.createIcons();});</script>
+</head>
+<body data-ui-shell-variant="main" data-ui-shell-root="" data-ui-shell-surface="mobile">
+
+  <header class="ks-appbar" data-ui-shell="appbar-main">
+    <div class="ks-appbar__brand">
+      <span class="ks-appbar__mark">필</span>
+      <span>가칭은 필레오</span>
+    </div>
+  </header>
+
+  
+
+  <main data-ui-shell-slot="content"><div data-ui-page-main=""><div class="page-head">
+    <h1>내 예약</h1>
+    <p>예약한 수업과 취소 내역을 확인할 수 있습니다.</p>
+  </div>
+
+  <div class="summary">
+    <div>
+      <div class="summary-label">내 잔여 횟수</div>
+      <div class="summary-value">7<span>회</span></div>
+    </div>
+    <a class="summary-link" href="07-%EC%9E%94%EC%97%AC%20%ED%9A%9F%EC%88%98.html" data-ui-nav-key="8611" data-proto-link>
+      잔여 횟수
+      <i data-lucide="chevron-right"></i>
+    </a>
+  </div>
+
+  <div class="filter-row">
+    <div class="tabs">
+      <button type="button" class="tab is-active">전체</button>
+      <button type="button" class="tab">예약</button>
+      <button type="button" class="tab">취소</button>
+    </div>
+    <div class="sort-wrap">
+      <select class="sort-select" aria-label="정렬 기준">
+        <option>수업 일시</option>
+        <option>예약일</option>
+      </select>
+      <i data-lucide="chevron-down"></i>
+    </div>
+  </div>
+
+  <div class="count-row">총 4개</div>
+
+  <div class="list">
+    <div class="res-card">
+      <div class="res-top">
+        <a class="res-title" href="02-%EC%88%98%EC%97%85%20%EC%8B%9C%EA%B0%84%ED%91%9C.html" data-ui-nav-key="8609" data-proto-link>리포머 중급</a>
+        <span class="badge badge-reserved">예약</span>
+      </div>
+      <div class="res-meta">
+        <div class="meta-row">
+          <i data-lucide="user"></i>
+          <span>강사 이수민</span>
+        </div>
+        <div class="meta-row">
+          <i data-lucide="calendar"></i>
+          <span>2026.10.08 19:00</span>
+        </div>
+      </div>
+      <div class="res-foot">
+        <span class="res-booked">예약일 2026.10.02 14:30</span>
+        <button type="button" class="btn-cancel">
+          <i data-lucide="x"></i>
+          취소
+        </button>
+      </div>
+    </div>
+
+    <div class="res-card">
+      <div class="res-top">
+        <a class="res-title" href="02-%EC%88%98%EC%97%85%20%EC%8B%9C%EA%B0%84%ED%91%9C.html" data-ui-nav-key="8609" data-proto-link>매트 초급</a>
+        <span class="badge badge-reserved">예약</span>
+      </div>
+      <div class="res-meta">
+        <div class="meta-row">
+          <i data-lucide="user"></i>
+          <span>강사 정미경</span>
+        </div>
+        <div class="meta-row">
+          <i data-lucide="calendar"></i>
+          <span>2026.10.09 10:30</span>
+        </div>
+      </div>
+      <div class="res-foot">
+        <span class="res-booked">예약일 2026.10.02 14:35</span>
+        <button type="button" class="btn-cancel">
+          <i data-lucide="x"></i>
+          취소
+        </button>
+      </div>
+    </div>
+
+    <div class="res-card">
+      <div class="res-top">
+        <a class="res-title" href="02-%EC%88%98%EC%97%85%20%EC%8B%9C%EA%B0%84%ED%91%9C.html" data-ui-nav-key="8609" data-proto-link>바레 중급</a>
+        <span class="badge badge-canceled">취소</span>
+      </div>
+      <div class="res-meta">
+        <div class="meta-row">
+          <i data-lucide="user"></i>
+          <span>강사 이수민</span>
+        </div>
+        <div class="meta-row">
+          <i data-lucide="calendar"></i>
+          <span>2026.10.05 18:00</span>
+        </div>
+      </div>
+      <div class="res-foot">
+        <span class="res-booked">취소일 2026.10.01 09:20</span>
+      </div>
+    </div>
+
+    <div class="res-card">
+      <div class="res-top">
+        <a class="res-title" href="02-%EC%88%98%EC%97%85%20%EC%8B%9C%EA%B0%84%ED%91%9C.html" data-ui-nav-key="8609" data-proto-link>리포머 입문</a>
+        <span class="badge badge-canceled">취소</span>
+      </div>
+      <div class="res-meta">
+        <div class="meta-row">
+          <i data-lucide="user"></i>
+          <span>강사 정미경</span>
+        </div>
+        <div class="meta-row">
+          <i data-lucide="calendar"></i>
+          <span>2026.09.28 11:00</span>
+        </div>
+      </div>
+      <div class="res-foot">
+        <span class="res-booked">취소일 2026.09.26 16:40</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="more-wrap">
+    <button type="button" class="btn-more">
+      더 보기
+      <i data-lucide="chevron-down"></i>
+    </button>
+  </div></div></main>
+
+  <nav class="ks-tabbar" data-ui-shell="tabbar">
+    <a class="ks-tabbar__item" href="01-%ED%99%88.html" data-ui-nav-key="8606" data-proto-link>
+      <i data-lucide="house"></i>
+      <span>홈</span>
+    </a>
+    <a class="ks-tabbar__item" href="02-%EC%88%98%EC%97%85%20%EC%8B%9C%EA%B0%84%ED%91%9C.html" data-ui-nav-key="8609" data-proto-link>
+      <i data-lucide="calendar-days"></i>
+      <span>시간표</span>
+    </a>
+    <a aria-current="page" class="ks-tabbar__item" href="#" data-ui-nav-key="8610">
+      <i data-lucide="bookmark-check"></i>
+      <span>내 예약</span>
+    </a>
+    <a class="ks-tabbar__item" href="07-%EC%9E%94%EC%97%AC%20%ED%9A%9F%EC%88%98.html" data-ui-nav-key="8611" data-proto-link>
+      <i data-lucide="ticket"></i>
+      <span>잔여 횟수</span>
+    </a>
+  </nav>
+
+  
+
+</body></html>
