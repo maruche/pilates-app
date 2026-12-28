@@ -122,6 +122,23 @@
     })();
   </script>
 <style id="responsive-preview-fix">
+html[data-preview="desktop"] body { width:100%; max-width:none; margin:0; }
+html[data-preview="desktop"] .site-header { height:76px; }
+html[data-preview="desktop"] .header-inner { width:min(100% - 48px,1180px); }
+html[data-preview="desktop"] .header-actions .header-link { display:flex; }
+html[data-preview="desktop"] main { width:min(100% - 48px,1180px); padding:38px 0 112px; }
+html[data-preview="desktop"] .greeting { font-size:clamp(26px,3vw,36px); }
+html[data-preview="desktop"] .hero-grid { grid-template-columns:1fr 1fr; gap:32px; margin:28px 0 34px; }
+html[data-preview="desktop"] .hero-photo { order:initial; height:330px; }
+html[data-preview="desktop"] .pass-card { padding:28px; border-radius:28px; }
+html[data-preview="desktop"] .pass-number { margin-top:13px; font-size:76px; }
+html[data-preview="desktop"] .class-list { grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+html[data-preview="desktop"] .class-card { padding:18px; border-radius:22px; }
+html[data-preview="desktop"] .class-name { white-space:nowrap; }
+html[data-preview="desktop"] .quick-actions { gap:12px; margin-top:22px; }
+html[data-preview="desktop"] .quick-link { min-height:52px; font-size:14px; }
+html[data-preview="desktop"] .bottom-nav { height:76px; width:100%; left:0; right:0; transform:none; }
+html[data-preview="desktop"] .bottom-inner { width:min(100%,620px); }
 html[data-preview="mobile"] body { width:min(390px, 100vw); max-width:390px; margin:0 auto; }
 html[data-preview="mobile"] .bottom-nav { width:min(390px, 100vw); left:50%; right:auto; transform:translateX(-50%); }
 html[data-preview="mobile"] .site-header { height:64px; }
